@@ -1,6 +1,7 @@
 # Spec 5.2.2: `::BOUNDARY` admission, entity and declaration counts, and the `[` body-line form
 
-> Draft. Not submitted.
+> Submitted: https://github.com/ilang-ai/ilang-spec/issues/4
+
 
 ## Summary
 

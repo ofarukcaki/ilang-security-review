@@ -191,4 +191,4 @@ Question for maintainers: which record is authoritative for authorship, and whic
 | [`vectors/vectors.json`](vectors/vectors.json) | Hand-derived results, corrections, static predictions and execution status for each case |
 | [`verification/run-result.json`](verification/run-result.json) | Command, exit code and output for each of the 13 checks |
 | [`verification/transcript.txt`](verification/transcript.txt) | Full run transcript |
-| [`UPSTREAM_ISSUE.md`](UPSTREAM_ISSUE.md) | Unsubmitted issue draft |
+| [`UPSTREAM_ISSUE.md`](UPSTREAM_ISSUE.md) | Submitted upstream issue: https://github.com/ilang-ai/ilang-spec/issues/4 |
