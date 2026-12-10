@@ -21,6 +21,11 @@ jobs:
           git clone --depth 1 --no-checkout --no-tags https://github.com/ilang-ai/ilang-spec.git upstream
           git -C upstream fetch --depth 1 origin 202b2f76936e7147eccbcb7d3409d90cee9c3d80
           git -C upstream checkout --detach 202b2f76936e7147eccbcb7d3409d90cee9c3d80
+      - name: Record tool versions
+        run: |
+          python3 --version
+          git --version
+          uname -a
       - name: Reviewed check 1
         run: |
           set +e
