@@ -1,6 +1,6 @@
 # iLang review: conformance vector pack
 
-**Status: not-executed.** No validator ran on these files. Each expected result is hand-derived from the specification text (report section 8). Each static prediction comes from a read of the validator source at the pin. Neither is a test result.
+**Status: executed remotely.** Public run: https://github.com/ofarukcaki/ilang-security-review/actions/runs/48657018240. Hand-derived expectations and static predictions are preserved separately from observed results in `vectors.json`; all static exit-code predictions matched. Expected negative exits are intentional.
 
 ## Pin
 
@@ -8,7 +8,7 @@
 |---|---|
 | Commit | `202b2f76936e7147eccbcb7d3409d90cee9c3d80` |
 | Repository named by the content | `github.com/ilang-ai/ilang-spec` |
-| Repository linked by the report | `github.com/ofarukcaki/ilang-spec` (identity unverified, audit S2-ORIGIN) |
+| Repository linked by the report | `github.com/ofarukcaki/ilang-spec` (verified fork of ilang-ai/ilang-spec through the GitHub API) |
 | Upstream HEAD per the audit | `f77b9fa8a1e8946308c243410a7bdf0246e7b436`, release 5.2.3 |
 
 The vectors bind to the pin only. The audit states that the supplied HEAD patch changes header lines of `SPEC-v5.0.md` only. The validators at HEAD were not supplied and were not reviewed.
@@ -51,7 +51,7 @@ The original claims stay in `hand_derived_expected`. The corrections are in `cor
 | TV-3.c | The LOG chain in the module is a B8 operation; basis direct | Basis changed to needs maintainer clarification. Line 1369 lists B5 and B6 only for MODULE bodies. Line 1202 says operations in bodies are legal. | TV3-MODULE-B8 |
 | TV-3.a | One inline declaration with four fields (inference) | Stays an inference. The report omitted line 1133 (braces embedded in content lines are content, brace_span only) and lines 1139 to 1140. | G4 |
 | TV-3.e | Error, not a silent three-modifier parse (inference) | Stays an inference. The text assigns no error code to this case. | G2 |
-| Repository | Links point to ofarukcaki/ilang-spec | Repository identity is unverified. All in-file names say ilang-ai/ilang-spec. | S2-ORIGIN |
+| Repository | Links point to ofarukcaki/ilang-spec | GitHub API verification confirms the fork parent is ilang-ai/ilang-spec. | S2-ORIGIN |
 
 ## Static predictions that differ from the hand-derived results
 
@@ -76,3 +76,11 @@ These come from the validator source. They are not executed.
 - Use only `--selftest`, `--check FILE` and `--lint FILE`. Do not run `runtime/build.py`.
 - Do not edit the input files. The judge validator reads every line that starts with `::JUDGE`, and a line shaped like `key:` after the R line fails the block.
 - After a run, record the observed result next to the prediction. Do not overwrite `hand_derived_expected`.
+
+## Observed run
+
+- Public transcript and per-command results: `../verification/run-result.json`
+- Judge selftests: 39/39 passed.
+- Grammar selftests: 92/92 passed.
+- All 13 static exit-code predictions matched, including intentional negative cases.
+- No validator ran on the Mac; the run used a zero-permission GitHub-hosted runner with no secrets.

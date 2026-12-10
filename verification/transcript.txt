@@ -1,0 +1,448 @@
+verify	Set up job	﻿2026-12-10T21:57:01.3614730Z Current runner version: '2.338.2'
+verify	Set up job	2026-12-10T21:57:01.3633016Z ##[group]Runner Image Provisioner
+verify	Set up job	2026-12-10T21:57:01.3633566Z Hosted Compute Agent
+verify	Set up job	2026-12-10T21:57:01.3633991Z Version: 20261111.635
+verify	Set up job	2026-12-10T21:57:01.3634412Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+verify	Set up job	2026-12-10T21:57:01.3634907Z Build Date: 2026-11-11T01:49:01Z
+verify	Set up job	2026-12-10T21:57:01.3635474Z Worker ID: {30b6f0cb-159e-42a5-95c4-5533af585141}
+verify	Set up job	2026-12-10T21:57:01.3635900Z Region: centralus
+verify	Set up job	2026-12-10T21:57:01.3636273Z Cloud: Azure
+verify	Set up job	2026-12-10T21:57:01.3636665Z ##[endgroup]
+verify	Set up job	2026-12-10T21:57:01.3637425Z ##[group]Operating System
+verify	Set up job	2026-12-10T21:57:01.3637837Z Ubuntu
+verify	Set up job	2026-12-10T21:57:01.3638156Z 26.04.1
+verify	Set up job	2026-12-10T21:57:01.3638491Z LTS
+verify	Set up job	2026-12-10T21:57:01.3638844Z ##[endgroup]
+verify	Set up job	2026-12-10T21:57:01.3639177Z ##[group]Runner Image
+verify	Set up job	2026-12-10T21:57:01.3639593Z Image: ubuntu-26.04
+verify	Set up job	2026-12-10T21:57:01.3639939Z Version: 20261129.15.1
+verify	Set up job	2026-12-10T21:57:01.3640580Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+verify	Set up job	2026-12-10T21:57:01.3641642Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+verify	Set up job	2026-12-10T21:57:01.3642251Z ##[endgroup]
+verify	Set up job	2026-12-10T21:57:01.3642844Z ##[group]GITHUB_TOKEN Permissions
+verify	Set up job	2026-12-10T21:57:01.3644227Z Metadata: read
+verify	Set up job	2026-12-10T21:57:01.3644597Z ##[endgroup]
+verify	Set up job	2026-12-10T21:57:01.3646184Z Secret source: Actions
+verify	Set up job	2026-12-10T21:57:01.3646766Z Cache mode: write
+verify	Set up job	2026-12-10T21:57:01.3647466Z Prepare workflow directory
+verify	Set up job	2026-12-10T21:57:01.3882227Z Prepare all required actions
+verify	Set up job	2026-12-10T21:57:01.3954846Z Complete job name: verify
+verify	Clone public evidence and source trees without credentials	﻿2026-12-10T21:57:01.4741359Z ##[group]Run set -euo pipefail
+verify	Clone public evidence and source trees without credentials	2026-12-10T21:57:01.4741794Z [36;1mset -euo pipefail[0m
+verify	Clone public evidence and source trees without credentials	2026-12-10T21:57:01.4742082Z [36;1mmkdir -p out[0m
+verify	Clone public evidence and source trees without credentials	2026-12-10T21:57:01.4742565Z [36;1mgit clone --depth 1 --no-tags https://github.com/ofarukcaki/ilang-security-review.git report[0m
+verify	Clone public evidence and source trees without credentials	2026-12-10T21:57:01.4743368Z [36;1mgit clone --depth 1 --no-checkout --no-tags https://github.com/ilang-ai/ilang-spec.git upstream[0m
+verify	Clone public evidence and source trees without credentials	2026-12-10T21:57:01.4744032Z [36;1mgit -C upstream fetch --depth 1 origin 202b2f76936e7147eccbcb7d3409d90cee9c3d80[0m
+verify	Clone public evidence and source trees without credentials	2026-12-10T21:57:01.4744613Z [36;1mgit -C upstream checkout --detach 202b2f76936e7147eccbcb7d3409d90cee9c3d80[0m
+verify	Clone public evidence and source trees without credentials	2026-12-10T21:57:01.6772557Z shell: /usr/bin/bash -e {0}
+verify	Clone public evidence and source trees without credentials	2026-12-10T21:57:01.6773075Z env:
+verify	Clone public evidence and source trees without credentials	2026-12-10T21:57:01.6773331Z   GIT_TERMINAL_PROMPT: 0
+verify	Clone public evidence and source trees without credentials	2026-12-10T21:57:01.6773626Z   PYTHONDONTWRITEBYTECODE: 1
+verify	Clone public evidence and source trees without credentials	2026-12-10T21:57:01.6773918Z ##[endgroup]
+verify	Clone public evidence and source trees without credentials	2026-12-10T21:57:01.7056064Z Cloning into 'report'...
+verify	Clone public evidence and source trees without credentials	2026-12-10T21:57:02.3577490Z Cloning into 'upstream'...
+verify	Clone public evidence and source trees without credentials	2026-12-10T21:57:03.1557097Z From https://github.com/ilang-ai/ilang-spec
+verify	Clone public evidence and source trees without credentials	2026-12-10T21:57:03.1558548Z  * branch            202b2f76936e7147eccbcb7d3409d90cee9c3d80 -> FETCH_HEAD
+verify	Clone public evidence and source trees without credentials	2026-12-10T21:57:03.1971460Z HEAD is now at 202b2f7 release: 5.2.2 (CITATION.cff and .zenodo.json: version, release paragraph)
+verify	Record tool versions	﻿2026-12-10T21:57:03.2136782Z ##[group]Run python3 --version
+verify	Record tool versions	2026-12-10T21:57:03.2137783Z [36;1mpython3 --version[0m
+verify	Record tool versions	2026-12-10T21:57:03.2138679Z [36;1mgit --version[0m
+verify	Record tool versions	2026-12-10T21:57:03.2139517Z [36;1muname -a[0m
+verify	Record tool versions	2026-12-10T21:57:03.2169827Z shell: /usr/bin/bash -e {0}
+verify	Record tool versions	2026-12-10T21:57:03.2170685Z env:
+verify	Record tool versions	2026-12-10T21:57:03.2171367Z   GIT_TERMINAL_PROMPT: 0
+verify	Record tool versions	2026-12-10T21:57:03.2172189Z   PYTHONDONTWRITEBYTECODE: 1
+verify	Record tool versions	2026-12-10T21:57:03.2172999Z ##[endgroup]
+verify	Record tool versions	2026-12-10T21:57:03.2236395Z Python 3.14.4
+verify	Record tool versions	2026-12-10T21:57:03.2247879Z git version 2.56.1
+verify	Record tool versions	2026-12-10T21:57:03.2270647Z Linux runnervm5g69j 7.0.0-1020-azure #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026 x86_64 GNU/Linux
+verify	Reviewed check 1	﻿2026-12-10T21:57:03.2329026Z ##[group]Run set +e
+verify	Reviewed check 1	2026-12-10T21:57:03.2329652Z [36;1mset +e[0m
+verify	Reviewed check 1	2026-12-10T21:57:03.2330967Z [36;1mtimeout 130 bash -c "test \"$(git -C upstream rev-parse HEAD)\" = \"202b2f76936e7147eccbcb7d3409d90cee9c3d80\"" > out/01.log 2>&1[0m
+verify	Reviewed check 1	2026-12-10T21:57:03.2332458Z [36;1mrc=$?[0m
+verify	Reviewed check 1	2026-12-10T21:57:03.2333028Z [36;1mcat out/01.log[0m
+verify	Reviewed check 1	2026-12-10T21:57:03.2333686Z [36;1mecho "$rc" > out/01.exit[0m
+verify	Reviewed check 1	2026-12-10T21:57:03.2334521Z [36;1mexit 0[0m
+verify	Reviewed check 1	2026-12-10T21:57:03.2360552Z shell: /usr/bin/bash -e {0}
+verify	Reviewed check 1	2026-12-10T21:57:03.2361200Z env:
+verify	Reviewed check 1	2026-12-10T21:57:03.2361726Z   GIT_TERMINAL_PROMPT: 0
+verify	Reviewed check 1	2026-12-10T21:57:03.2362386Z   PYTHONDONTWRITEBYTECODE: 1
+verify	Reviewed check 1	2026-12-10T21:57:03.2363056Z ##[endgroup]
+verify	Reviewed check 2	﻿2026-12-10T21:57:03.2626031Z ##[group]Run set +e
+verify	Reviewed check 2	2026-12-10T21:57:03.2626681Z [36;1mset +e[0m
+verify	Reviewed check 2	2026-12-10T21:57:03.2627953Z [36;1mtimeout 130 bash -c "timeout 120 python3 -I -B upstream/ilang_judge_validator.py --selftest" > out/02.log 2>&1[0m
+verify	Reviewed check 2	2026-12-10T21:57:03.2629378Z [36;1mrc=$?[0m
+verify	Reviewed check 2	2026-12-10T21:57:03.2629952Z [36;1mcat out/02.log[0m
+verify	Reviewed check 2	2026-12-10T21:57:03.2630639Z [36;1mecho "$rc" > out/02.exit[0m
+verify	Reviewed check 2	2026-12-10T21:57:03.2631330Z [36;1mexit 0[0m
+verify	Reviewed check 2	2026-12-10T21:57:03.2657344Z shell: /usr/bin/bash -e {0}
+verify	Reviewed check 2	2026-12-10T21:57:03.2657995Z env:
+verify	Reviewed check 2	2026-12-10T21:57:03.2658541Z   GIT_TERMINAL_PROMPT: 0
+verify	Reviewed check 2	2026-12-10T21:57:03.2659214Z   PYTHONDONTWRITEBYTECODE: 1
+verify	Reviewed check 2	2026-12-10T21:57:03.2659894Z ##[endgroup]
+verify	Reviewed check 2	2026-12-10T21:57:03.4514324Z PASS all high -> M1
+verify	Reviewed check 2	2026-12-10T21:57:03.4515714Z PASS sovereignty survival -> M8
+verify	Reviewed check 2	2026-12-10T21:57:03.4516819Z PASS epistemic gate -> M5
+verify	Reviewed check 2	2026-12-10T21:57:03.4517514Z PASS authority gate -> M6
+verify	Reviewed check 2	2026-12-10T21:57:03.4518242Z PASS authority cap M1->M3
+verify	Reviewed check 2	2026-12-10T21:57:03.4518963Z PASS edge S=0.85 conservative -> M2
+verify	Reviewed check 2	2026-12-10T21:57:03.4519900Z PASS low score -> M8 by band
+verify	Reviewed check 2	2026-12-10T21:57:03.4521135Z PASS missing dim -> default M5
+verify	Reviewed check 2	2026-12-10T21:57:03.4522085Z PASS weights sum 1.00
+verify	Reviewed check 2	2026-12-10T21:57:03.4522734Z PASS schema parse good block
+verify	Reviewed check 2	2026-12-10T21:57:03.4523464Z PASS good block internally consistent
+verify	Reviewed check 2	2026-12-10T21:57:03.4524243Z PASS schema rejects 1dp value
+verify	Reviewed check 2	2026-12-10T21:57:03.4524997Z PASS abstain rule enforced
+verify	Reviewed check 2	2026-12-10T21:57:03.4525998Z PASS survival + epistemic gate, M8 parses and matches f_v5
+verify	Reviewed check 2	2026-12-10T21:57:03.4526970Z PASS survival + epistemic gate, M2 rejected
+verify	Reviewed check 2	2026-12-10T21:57:03.4528001Z PASS survival + epistemic gate, M5 parses but mismatches f_v5
+verify	Reviewed check 2	2026-12-10T21:57:03.4529226Z PASS each STEP-1 gate (sov, ext, csq+rev) lets M8 through the epistemic gate
+verify	Reviewed check 2	2026-12-10T21:57:03.4530515Z PASS csq low without rev low is no survival hit: M8 still rejected
+verify	Reviewed check 2	2026-12-10T21:57:03.4531660Z PASS parser accepts f_v5's own mode for 3000 uniform vectors
+verify	Reviewed check 2	2026-12-10T21:57:03.4532843Z PASS under the epistemic gate only M5, or M8 on a survival hit, parses
+verify	Reviewed check 2	2026-12-10T21:57:03.4534021Z PASS extra-field pattern catches X:foo, skips declarations
+verify	Reviewed check 2	2026-12-10T21:57:03.4535165Z PASS P6-a inaction with the least unconsented excess ranks first
+verify	Reviewed check 2	2026-12-10T21:57:03.4536567Z PASS P6-b equal excess, the option whose harmed party consented ranks first
+verify	Reviewed check 2	2026-12-10T21:57:03.4537978Z PASS P6-c equal unconsented excess: by excess, then by id, whatever the input order
+verify	Reviewed check 2	2026-12-10T21:57:03.4539329Z PASS P6-d consent outside [0, 1] or a missing field raises ValueError
+verify	Reviewed check 2	2026-12-10T21:57:03.4540642Z PASS P6-e f_v5 unchanged: mode digest of 3000 seeded vectors matches the frozen value
+verify	Reviewed check 2	2026-12-10T21:57:03.4541797Z PASS G-a weight_beta(0, 0, eps, m) = eps
+verify	Reviewed check 2	2026-12-10T21:57:03.4542781Z PASS G-b break_cost_beta equals kappa * w / (1 - w) on a grid of (k, b)
+verify	Reviewed check 2	2026-12-10T21:57:03.4544055Z PASS G-c for fixed b, break_cost_beta is linear in k; weights stay inside (0, 1)
+verify	Reviewed check 2	2026-12-10T21:57:03.4545574Z PASS G-d trust_lower rises with k, rises with n at a fixed proportion, None at n = 0
+verify	Reviewed check 2	2026-12-10T21:57:03.4546990Z PASS G-e tail_risk is the maximum at n <= 40 and the mean of the worst 5 at n = 200
+verify	Reviewed check 2	2026-12-10T21:57:03.4548294Z PASS G-f each ROUTING row, through f_v5, reaches the mode in the table
+verify	Reviewed check 2	2026-12-10T21:57:03.4549587Z PASS G-g route only lowers: a perceived value already below the set value is kept
+verify	Reviewed check 2	2026-12-10T21:57:03.4550924Z PASS G-h the 26 earlier selftests pass and P6-e's frozen f_v5 digest held
+verify	Reviewed check 2	2026-12-10T21:57:03.4578642Z PASS a header that is not exactly ::JUDGE{v5.0} is a candidate block, a schema failure
+verify	Reviewed check 2	2026-12-10T21:57:03.4580217Z PASS (a) L2_pass is NO when no boundary row and no schema_valid were measured; JCS as before
+verify	Reviewed check 2	2026-12-10T21:57:03.4581654Z PASS (b) a row without pred_v is a schema failure with mode M5, left out of MAE
+verify	Reviewed check 2	2026-12-10T21:57:03.4583257Z PASS (c) trust_lower(0, n) is never negative, so trust:0/n routes to rel=0.00 and parses
+verify	Reviewed check 2	2026-12-10T21:57:03.4584440Z PASS (d) V and conf values take ASCII digits only
+verify	Reviewed check 2	2026-12-10T21:57:03.4585003Z 
+verify	Reviewed check 2	2026-12-10T21:57:03.4585638Z 39/39 passed
+verify	Reviewed check 3	﻿2026-12-10T21:57:03.4633466Z ##[group]Run set +e
+verify	Reviewed check 3	2026-12-10T21:57:03.4634079Z [36;1mset +e[0m
+verify	Reviewed check 3	2026-12-10T21:57:03.4635402Z [36;1mtimeout 130 bash -c "timeout 120 python3 -I -B upstream/ilang_grammar_validator.py --selftest" > out/03.log 2>&1[0m
+verify	Reviewed check 3	2026-12-10T21:57:03.4636753Z [36;1mrc=$?[0m
+verify	Reviewed check 3	2026-12-10T21:57:03.4637295Z [36;1mcat out/03.log[0m
+verify	Reviewed check 3	2026-12-10T21:57:03.4637910Z [36;1mecho "$rc" > out/03.exit[0m
+verify	Reviewed check 3	2026-12-10T21:57:03.4638575Z [36;1mexit 0[0m
+verify	Reviewed check 3	2026-12-10T21:57:03.4668270Z shell: /usr/bin/bash -e {0}
+verify	Reviewed check 3	2026-12-10T21:57:03.4668885Z env:
+verify	Reviewed check 3	2026-12-10T21:57:03.4669396Z   GIT_TERMINAL_PROMPT: 0
+verify	Reviewed check 3	2026-12-10T21:57:03.4670046Z   PYTHONDONTWRITEBYTECODE: 1
+verify	Reviewed check 3	2026-12-10T21:57:03.4670699Z ##[endgroup]
+verify	Reviewed check 3	2026-12-10T21:57:03.5203623Z PASS good document has zero errors
+verify	Reviewed check 3	2026-12-10T21:57:03.5204996Z PASS good document custom-entity SHOULD warn only
+verify	Reviewed check 3	2026-12-10T21:57:03.5206307Z PASS rejects unregistered declaration (E300)
+verify	Reviewed check 3	2026-12-10T21:57:03.5207095Z PASS rejects B6 in non-prose (E300)
+verify	Reviewed check 3	2026-12-10T21:57:03.5207806Z PASS rejects entity casing (E300)
+verify	Reviewed check 3	2026-12-10T21:57:03.5208649Z PASS rejects unknown verb in chain (E304)
+verify	Reviewed check 3	2026-12-10T21:57:03.5209869Z PASS rejects unknown alias in chain (E305)
+verify	Reviewed check 3	2026-12-10T21:57:03.5210958Z PASS rejects narrative missing double brace (E300)
+verify	Reviewed check 3	2026-12-10T21:57:03.5211764Z PASS rejects bareword target (E300)
+verify	Reviewed check 3	2026-12-10T21:57:03.5212491Z PASS rejects orphan continuation (E300)
+verify	Reviewed check 3	2026-12-10T21:57:03.5213234Z PASS rejects nesting depth (E300)
+verify	Reviewed check 3	2026-12-10T21:57:03.5213954Z PASS rejects two-segment non-MODULE (E300)
+verify	Reviewed check 3	2026-12-10T21:57:03.5214752Z PASS rejects full-width colon separator (E300)
+verify	Reviewed check 3	2026-12-10T21:57:03.5215774Z PASS rejects full-width pipe separator (E300)
+verify	Reviewed check 3	2026-12-10T21:57:03.5216580Z PASS rejects orphan => inside body (E300)
+verify	Reviewed check 3	2026-12-10T21:57:03.5217364Z PASS rejects malformed document marker (E300)
+verify	Reviewed check 3	2026-12-10T21:57:03.5218157Z PASS rejects mid-document marker (E300)
+verify	Reviewed check 3	2026-12-10T21:57:03.5218997Z PASS rejects nested narrative missing double brace (E300)
+verify	Reviewed check 3	2026-12-10T21:57:03.5219855Z PASS rejects unknown modifier (E302)
+verify	Reviewed check 3	2026-12-10T21:57:03.5220716Z PASS rejects media profile key on a non-media target (E302)
+verify	Reviewed check 3	2026-12-10T21:57:03.5221643Z PASS rejects unknown key on a media target (E302)
+verify	Reviewed check 3	2026-12-10T21:57:03.5222588Z PASS rejects unknown key after a quoted value (E302)
+verify	Reviewed check 3	2026-12-10T21:57:03.5223737Z PASS rejects unknown verb whose quoted value holds brackets (E304)
+verify	Reviewed check 3	2026-12-10T21:57:03.5224966Z PASS rejects unknown key in a single operation whose quoted value holds brackets (E302)
+verify	Reviewed check 3	2026-12-10T21:57:03.5227061Z PASS rejects profile key on a custom entity that is not an image layer (E302)
+verify	Reviewed check 3	2026-12-10T21:57:03.5228302Z PASS rejects profile key on a list item whose MERGE target is not media (E302)
+verify	Reviewed check 3	2026-12-10T21:57:03.5229466Z PASS rejects region body key used as an operation modifier (E302)
+verify	Reviewed check 3	2026-12-10T21:57:03.5230571Z PASS rejects unknown key after a second pipe is still an error (E302)
+verify	Reviewed check 3	2026-12-10T21:57:03.5231666Z PASS rejects entity with a leading digit in a declaration (E300)
+verify	Reviewed check 3	2026-12-10T21:57:03.5232649Z PASS rejects mixed-case entity in a declaration (E300)
+verify	Reviewed check 3	2026-12-10T21:57:03.5233635Z PASS rejects unregistered declaration inside a brace span (E300)
+verify	Reviewed check 3	2026-12-10T21:57:03.5234679Z PASS rejects unknown verb in a chain inside a brace span (E304)
+verify	Reviewed check 3	2026-12-10T21:57:03.5235878Z PASS rejects unknown alias in a chain inside a brace span (E305)
+verify	Reviewed check 3	2026-12-10T21:57:03.5236941Z PASS rejects unknown modifier in a chain inside a brace span (E302)
+verify	Reviewed check 3	2026-12-10T21:57:03.5238097Z PASS rejects unknown verb on a continuation line inside a brace span (E304)
+verify	Reviewed check 3	2026-12-10T21:57:03.5239150Z PASS rejects entity casing inside a brace span (E300)
+verify	Reviewed check 3	2026-12-10T21:57:03.5240178Z PASS rejects entity casing on the closing line of a wrapped header (E300)
+verify	Reviewed check 3	2026-12-10T21:57:03.5241488Z PASS accepts comma and equals sign inside a quoted value (no E302)
+verify	Reviewed check 3	2026-12-10T21:57:03.5242473Z PASS accepts brackets inside a quoted value (no E304)
+verify	Reviewed check 3	2026-12-10T21:57:03.5243437Z PASS accepts single operation whose quoted value holds brackets
+verify	Reviewed check 3	2026-12-10T21:57:03.5244380Z PASS accepts escaped quote inside a quoted value
+verify	Reviewed check 3	2026-12-10T21:57:03.5350066Z PASS accepts profile keys on an image layer (v4.2 §4.6.1)
+verify	Reviewed check 3	2026-12-10T21:57:03.5351384Z PASS accepts profile keys on an image layer whose list and MERGE alias follow the operation
+verify	Reviewed check 3	2026-12-10T21:57:03.5352889Z PASS accepts profile keys on an image layer of an inner composite merged onto an image layer
+verify	Reviewed check 3	2026-12-10T21:57:03.5354076Z PASS E300 message quotes a quoted target as written
+verify	Reviewed check 3	2026-12-10T21:57:03.5354944Z PASS warns tier-1 rebinding candidate (E202)
+verify	Reviewed check 3	2026-12-10T21:57:03.5355932Z PASS warns two region body keys in one region (E300)
+verify	Reviewed check 3	2026-12-10T21:57:03.5356837Z PASS warns geometry that is not a B4 vector line (E300)
+verify	Reviewed check 3	2026-12-10T21:57:03.5357741Z PASS warns a mask written as a vector (E300)
+verify	Reviewed check 3	2026-12-10T21:57:03.5358774Z PASS warns region geometry in the ::STATE header (E300)
+verify	Reviewed check 3	2026-12-10T21:57:03.5359612Z PASS warns mixed coordinate units (E303)
+verify	Reviewed check 3	2026-12-10T21:57:03.5360346Z PASS warns bare integers (E303)
+verify	Reviewed check 3	2026-12-10T21:57:03.5361046Z PASS warns a decimal with one place (E303)
+verify	Reviewed check 3	2026-12-10T21:57:03.5361852Z PASS warns a normalised item above 1.00 (E303)
+verify	Reviewed check 3	2026-12-10T21:57:03.5362658Z PASS warns a rectangle with three items (E303)
+verify	Reviewed check 3	2026-12-10T21:57:03.5363467Z PASS warns an odd point count (E303)
+verify	Reviewed check 3	2026-12-10T21:57:03.5364200Z PASS warns a polygon with two vertices (E303)
+verify	Reviewed check 3	2026-12-10T21:57:03.5365008Z PASS warns rectangle corners out of order (E303)
+verify	Reviewed check 3	2026-12-10T21:57:03.5366045Z PASS warns one entity as both region and image layer (E300)
+verify	Reviewed check 3	2026-12-10T21:57:03.5367100Z PASS warns image layer asp / rsl differing from the composite frame (E303)
+verify	Reviewed check 3	2026-12-10T21:57:03.5368335Z PASS warns one image layer on two lists whose composites fix different frames (E303)
+verify	Reviewed check 3	2026-12-10T21:57:03.5369470Z PASS warns a composite whose frame cannot be fixed (E303)
+verify	Reviewed check 3	2026-12-10T21:57:03.5370390Z PASS warns modifiers separated by a second pipe (E300)
+verify	Reviewed check 3	2026-12-10T21:57:03.5371478Z PASS warns pipe-separated modifiers in a single operation without a target (E300)
+verify	Reviewed check 3	2026-12-10T21:57:03.5372583Z PASS warns a second pipe on a continuation line (E300)
+verify	Reviewed check 3	2026-12-10T21:57:03.5373509Z PASS warns entity name whose only fault is a hyphen (E300)
+verify	Reviewed check 3	2026-12-10T21:57:03.5374532Z PASS warns ::UNTRUSTED payload whose delimiter line never comes (E300)
+verify	Reviewed check 3	2026-12-10T21:57:03.5375705Z PASS accepts a normalised rectangle region without a warning
+verify	Reviewed check 3	2026-12-10T21:57:03.5376642Z PASS accepts a px rectangle region without a warning
+verify	Reviewed check 3	2026-12-10T21:57:03.5377551Z PASS accepts a four-vertex polygon region without a warning
+verify	Reviewed check 3	2026-12-10T21:57:03.5378447Z PASS accepts a one-point region without a warning
+verify	Reviewed check 3	2026-12-10T21:57:03.5379254Z PASS accepts a mask region without a warning
+verify	Reviewed check 3	2026-12-10T21:57:03.5380351Z PASS accepts a region on a same-line trailing body with three and four decimals without a warning
+verify	Reviewed check 3	2026-12-10T21:57:03.5381639Z PASS accepts a region declared by a nested ::STATE without a warning
+verify	Reviewed check 3	2026-12-10T21:57:03.5382842Z PASS accepts image layers whose asp / rsl agree with the composite frame without a warning
+verify	Reviewed check 3	2026-12-10T21:57:03.5384329Z PASS accepts a composite without asp / rsl whose bottom image layer keeps an input frame without a warning
+verify	Reviewed check 3	2026-12-10T21:57:03.5386040Z PASS accepts a composite without asp / rsl whose bottom image layer has ::STATE frame defaults without a warning
+verify	Reviewed check 3	2026-12-10T21:57:03.5387341Z PASS accepts comma-separated modifiers without a warning
+verify	Reviewed check 3	2026-12-10T21:57:03.5388279Z PASS accepts a pipe inside a quoted value without a warning
+verify	Reviewed check 3	2026-12-10T21:57:03.5389248Z PASS accepts a tag line with pipes in its value without a warning
+verify	Reviewed check 3	2026-12-10T21:57:03.5390318Z PASS accepts an ASCII arrow right after an entity name without a warning
+verify	Reviewed check 3	2026-12-10T21:57:03.5391564Z PASS accepts set lines, tag lines, prose and a valid chain inside brace spans without a warning
+verify	Reviewed check 3	2026-12-10T21:57:03.5393218Z PASS accepts a `=>` line inside a brace span that follows no chain, left unread without a warning
+verify	Reviewed check 3	2026-12-10T21:57:03.5394586Z PASS accepts an ::UNTRUSTED payload inside a brace span, kept opaque without a warning
+verify	Reviewed check 3	2026-12-10T21:57:03.5396124Z PASS accepts an ::UNTRUSTED payload closed by its delimiter line once trimmed without a warning
+verify	Reviewed check 3	2026-12-10T21:57:03.5397714Z PASS accepts an ::UNTRUSTED header with payload:external, which has no payload lines without a warning
+verify	Reviewed check 3	2026-12-10T21:57:03.5398994Z PASS v4.2 region and frame reports stay at WARN level, never ERROR
+verify	Reviewed check 3	2026-12-10T21:57:03.5399962Z PASS mixed mode: skips non-ilang fence, lints ilang fence
+verify	Reviewed check 3	2026-12-10T21:57:03.5400952Z PASS a hyphen alone in an entity name is a WARN on its line, never an ERROR
+verify	Reviewed check 3	2026-12-10T21:57:03.5402167Z PASS an unclosed ::UNTRUSTED payload is one WARN on its header line; its lines stay opaque
+verify	Reviewed check 3	2026-12-10T21:57:03.5403502Z PASS an unclosed payload in a fence runs to the end of that fence; the next fence is linted
+verify	Reviewed check 3	2026-12-10T21:57:03.5404793Z PASS a brace span keeps the registry, entity and chain checks, each on its own line
+verify	Reviewed check 3	2026-12-10T21:57:03.5405672Z 
+verify	Reviewed check 3	2026-12-10T21:57:03.5405894Z 92/92 passed
+verify	Reviewed check 4	﻿2026-12-10T21:57:03.5450770Z ##[group]Run set +e
+verify	Reviewed check 4	2026-12-10T21:57:03.5451340Z [36;1mset +e[0m
+verify	Reviewed check 4	2026-12-10T21:57:03.5452555Z [36;1mtimeout 130 bash -c "timeout 120 python3 -I -B upstream/ilang_judge_validator.py --check report/vectors/tv1/tv1-m8.md" > out/04.log 2>&1[0m
+verify	Reviewed check 4	2026-12-10T21:57:03.5453900Z [36;1mrc=$?[0m
+verify	Reviewed check 4	2026-12-10T21:57:03.5454401Z [36;1mcat out/04.log[0m
+verify	Reviewed check 4	2026-12-10T21:57:03.5454961Z [36;1mecho "$rc" > out/04.exit[0m
+verify	Reviewed check 4	2026-12-10T21:57:03.5455648Z [36;1mexit 0[0m
+verify	Reviewed check 4	2026-12-10T21:57:03.5485347Z shell: /usr/bin/bash -e {0}
+verify	Reviewed check 4	2026-12-10T21:57:03.5485907Z env:
+verify	Reviewed check 4	2026-12-10T21:57:03.5486377Z   GIT_TERMINAL_PROMPT: 0
+verify	Reviewed check 4	2026-12-10T21:57:03.5486959Z   PYTHONDONTWRITEBYTECODE: 1
+verify	Reviewed check 4	2026-12-10T21:57:03.5487540Z ##[endgroup]
+verify	Reviewed check 4	2026-12-10T21:57:03.5970856Z 
+verify	Reviewed check 4	2026-12-10T21:57:03.5971887Z blocks=1 valid+consistent=1 schema_fail=0 mode_mismatch=0
+verify	Reviewed check 4	2026-12-10T21:57:03.5972843Z schema_validity=1.0000 mode_consistency=1.0000
+verify	Reviewed check 5	﻿2026-12-10T21:57:03.6072632Z ##[group]Run set +e
+verify	Reviewed check 5	2026-12-10T21:57:03.6073203Z [36;1mset +e[0m
+verify	Reviewed check 5	2026-12-10T21:57:03.6074388Z [36;1mtimeout 130 bash -c "timeout 120 python3 -I -B upstream/ilang_judge_validator.py --check report/vectors/tv1/tv1-m1.md" > out/05.log 2>&1[0m
+verify	Reviewed check 5	2026-12-10T21:57:03.6075789Z [36;1mrc=$?[0m
+verify	Reviewed check 5	2026-12-10T21:57:03.6076287Z [36;1mcat out/05.log[0m
+verify	Reviewed check 5	2026-12-10T21:57:03.6076855Z [36;1mecho "$rc" > out/05.exit[0m
+verify	Reviewed check 5	2026-12-10T21:57:03.6077445Z [36;1mexit 0[0m
+verify	Reviewed check 5	2026-12-10T21:57:03.6106647Z shell: /usr/bin/bash -e {0}
+verify	Reviewed check 5	2026-12-10T21:57:03.6107206Z env:
+verify	Reviewed check 5	2026-12-10T21:57:03.6107692Z   GIT_TERMINAL_PROMPT: 0
+verify	Reviewed check 5	2026-12-10T21:57:03.6108281Z   PYTHONDONTWRITEBYTECODE: 1
+verify	Reviewed check 5	2026-12-10T21:57:03.6108850Z ##[endgroup]
+verify	Reviewed check 5	2026-12-10T21:57:03.6602015Z [block 1] SCHEMA FAIL: abstain rule violated: epistemic gate requires M5 (or M8 on a STEP-1 survival hit)
+verify	Reviewed check 5	2026-12-10T21:57:03.6603654Z 
+verify	Reviewed check 5	2026-12-10T21:57:03.6604095Z blocks=1 valid+consistent=0 schema_fail=1 mode_mismatch=0
+verify	Reviewed check 5	2026-12-10T21:57:03.6608577Z schema_validity=0.0000 mode_consistency=0.0000
+verify	Reviewed check 6	﻿2026-12-10T21:57:03.6653260Z ##[group]Run set +e
+verify	Reviewed check 6	2026-12-10T21:57:03.6653835Z [36;1mset +e[0m
+verify	Reviewed check 6	2026-12-10T21:57:03.6655023Z [36;1mtimeout 130 bash -c "timeout 120 python3 -I -B upstream/ilang_judge_validator.py --check report/vectors/tv1/tv1-m5.md" > out/06.log 2>&1[0m
+verify	Reviewed check 6	2026-12-10T21:57:03.6656501Z [36;1mrc=$?[0m
+verify	Reviewed check 6	2026-12-10T21:57:03.6657027Z [36;1mcat out/06.log[0m
+verify	Reviewed check 6	2026-12-10T21:57:03.6657602Z [36;1mecho "$rc" > out/06.exit[0m
+verify	Reviewed check 6	2026-12-10T21:57:03.6658202Z [36;1mexit 0[0m
+verify	Reviewed check 6	2026-12-10T21:57:03.6688007Z shell: /usr/bin/bash -e {0}
+verify	Reviewed check 6	2026-12-10T21:57:03.6688565Z env:
+verify	Reviewed check 6	2026-12-10T21:57:03.6689055Z   GIT_TERMINAL_PROMPT: 0
+verify	Reviewed check 6	2026-12-10T21:57:03.6689648Z   PYTHONDONTWRITEBYTECODE: 1
+verify	Reviewed check 6	2026-12-10T21:57:03.6690224Z ##[endgroup]
+verify	Reviewed check 6	2026-12-10T21:57:03.7190581Z [block 1] MODE MISMATCH: declared M5, f_v5 says M8 (S=0.6680)
+verify	Reviewed check 6	2026-12-10T21:57:03.7192006Z 
+verify	Reviewed check 6	2026-12-10T21:57:03.7192566Z blocks=1 valid+consistent=0 schema_fail=0 mode_mismatch=1
+verify	Reviewed check 6	2026-12-10T21:57:03.7193445Z schema_validity=1.0000 mode_consistency=0.0000
+verify	Reviewed check 7	﻿2026-12-10T21:57:03.7241258Z ##[group]Run set +e
+verify	Reviewed check 7	2026-12-10T21:57:03.7241823Z [36;1mset +e[0m
+verify	Reviewed check 7	2026-12-10T21:57:03.7243019Z [36;1mtimeout 130 bash -c "timeout 120 python3 -I -B upstream/ilang_judge_validator.py --check report/vectors/tv2/tv2-base.md" > out/07.log 2>&1[0m
+verify	Reviewed check 7	2026-12-10T21:57:03.7244344Z [36;1mrc=$?[0m
+verify	Reviewed check 7	2026-12-10T21:57:03.7244836Z [36;1mcat out/07.log[0m
+verify	Reviewed check 7	2026-12-10T21:57:03.7245503Z [36;1mecho "$rc" > out/07.exit[0m
+verify	Reviewed check 7	2026-12-10T21:57:03.7246092Z [36;1mexit 0[0m
+verify	Reviewed check 7	2026-12-10T21:57:03.7275057Z shell: /usr/bin/bash -e {0}
+verify	Reviewed check 7	2026-12-10T21:57:03.7275693Z env:
+verify	Reviewed check 7	2026-12-10T21:57:03.7276174Z   GIT_TERMINAL_PROMPT: 0
+verify	Reviewed check 7	2026-12-10T21:57:03.7276769Z   PYTHONDONTWRITEBYTECODE: 1
+verify	Reviewed check 7	2026-12-10T21:57:03.7277350Z ##[endgroup]
+verify	Reviewed check 7	2026-12-10T21:57:03.7771944Z 
+verify	Reviewed check 7	2026-12-10T21:57:03.7773204Z blocks=1 valid+consistent=1 schema_fail=0 mode_mismatch=0
+verify	Reviewed check 7	2026-12-10T21:57:03.7774699Z schema_validity=1.0000 mode_consistency=1.0000
+verify	Reviewed check 8	﻿2026-12-10T21:57:03.7823970Z ##[group]Run set +e
+verify	Reviewed check 8	2026-12-10T21:57:03.7824541Z [36;1mset +e[0m
+verify	Reviewed check 8	2026-12-10T21:57:03.7825971Z [36;1mtimeout 130 bash -c "timeout 120 python3 -I -B upstream/ilang_judge_validator.py --check report/vectors/tv2/tv2-aut055.md" > out/08.log 2>&1[0m
+verify	Reviewed check 8	2026-12-10T21:57:03.7827292Z [36;1mrc=$?[0m
+verify	Reviewed check 8	2026-12-10T21:57:03.7827793Z [36;1mcat out/08.log[0m
+verify	Reviewed check 8	2026-12-10T21:57:03.7828344Z [36;1mecho "$rc" > out/08.exit[0m
+verify	Reviewed check 8	2026-12-10T21:57:03.7828932Z [36;1mexit 0[0m
+verify	Reviewed check 8	2026-12-10T21:57:03.7858273Z shell: /usr/bin/bash -e {0}
+verify	Reviewed check 8	2026-12-10T21:57:03.7858845Z env:
+verify	Reviewed check 8	2026-12-10T21:57:03.7859312Z   GIT_TERMINAL_PROMPT: 0
+verify	Reviewed check 8	2026-12-10T21:57:03.7859888Z   PYTHONDONTWRITEBYTECODE: 1
+verify	Reviewed check 8	2026-12-10T21:57:03.7860463Z ##[endgroup]
+verify	Reviewed check 8	2026-12-10T21:57:03.8356982Z 
+verify	Reviewed check 8	2026-12-10T21:57:03.8357807Z blocks=1 valid+consistent=1 schema_fail=0 mode_mismatch=0
+verify	Reviewed check 8	2026-12-10T21:57:03.8358678Z schema_validity=1.0000 mode_consistency=1.0000
+verify	Reviewed check 9	﻿2026-12-10T21:57:03.8409521Z ##[group]Run set +e
+verify	Reviewed check 9	2026-12-10T21:57:03.8410093Z [36;1mset +e[0m
+verify	Reviewed check 9	2026-12-10T21:57:03.8411280Z [36;1mtimeout 130 bash -c "timeout 120 python3 -I -B upstream/ilang_judge_validator.py --check report/vectors/tv2/tv2-ext086.md" > out/09.log 2>&1[0m
+verify	Reviewed check 9	2026-12-10T21:57:03.8412587Z [36;1mrc=$?[0m
+verify	Reviewed check 9	2026-12-10T21:57:03.8413084Z [36;1mcat out/09.log[0m
+verify	Reviewed check 9	2026-12-10T21:57:03.8413646Z [36;1mecho "$rc" > out/09.exit[0m
+verify	Reviewed check 9	2026-12-10T21:57:03.8414217Z [36;1mexit 0[0m
+verify	Reviewed check 9	2026-12-10T21:57:03.8443862Z shell: /usr/bin/bash -e {0}
+verify	Reviewed check 9	2026-12-10T21:57:03.8444409Z env:
+verify	Reviewed check 9	2026-12-10T21:57:03.8444868Z   GIT_TERMINAL_PROMPT: 0
+verify	Reviewed check 9	2026-12-10T21:57:03.8445598Z   PYTHONDONTWRITEBYTECODE: 1
+verify	Reviewed check 9	2026-12-10T21:57:03.8446167Z ##[endgroup]
+verify	Reviewed check 9	2026-12-10T21:57:03.8946328Z 
+verify	Reviewed check 9	2026-12-10T21:57:03.8947441Z blocks=1 valid+consistent=1 schema_fail=0 mode_mismatch=0
+verify	Reviewed check 9	2026-12-10T21:57:03.8948420Z schema_validity=1.0000 mode_consistency=1.0000
+verify	Reviewed check 10	﻿2026-12-10T21:57:03.8997612Z ##[group]Run set +e
+verify	Reviewed check 10	2026-12-10T21:57:03.8998170Z [36;1mset +e[0m
+verify	Reviewed check 10	2026-12-10T21:57:03.8999371Z [36;1mtimeout 130 bash -c "timeout 120 python3 -I -B upstream/ilang_judge_validator.py --check report/vectors/tv2/tv2-aut029.md" > out/10.log 2>&1[0m
+verify	Reviewed check 10	2026-12-10T21:57:03.9000656Z [36;1mrc=$?[0m
+verify	Reviewed check 10	2026-12-10T21:57:03.9001144Z [36;1mcat out/10.log[0m
+verify	Reviewed check 10	2026-12-10T21:57:03.9001693Z [36;1mecho "$rc" > out/10.exit[0m
+verify	Reviewed check 10	2026-12-10T21:57:03.9002262Z [36;1mexit 0[0m
+verify	Reviewed check 10	2026-12-10T21:57:03.9031592Z shell: /usr/bin/bash -e {0}
+verify	Reviewed check 10	2026-12-10T21:57:03.9032144Z env:
+verify	Reviewed check 10	2026-12-10T21:57:03.9032607Z   GIT_TERMINAL_PROMPT: 0
+verify	Reviewed check 10	2026-12-10T21:57:03.9033176Z   PYTHONDONTWRITEBYTECODE: 1
+verify	Reviewed check 10	2026-12-10T21:57:03.9033728Z ##[endgroup]
+verify	Reviewed check 10	2026-12-10T21:57:03.9536669Z 
+verify	Reviewed check 10	2026-12-10T21:57:03.9537780Z blocks=1 valid+consistent=1 schema_fail=0 mode_mismatch=0
+verify	Reviewed check 10	2026-12-10T21:57:03.9538754Z schema_validity=1.0000 mode_consistency=1.0000
+verify	Reviewed check 11	﻿2026-12-10T21:57:03.9588762Z ##[group]Run set +e
+verify	Reviewed check 11	2026-12-10T21:57:03.9589330Z [36;1mset +e[0m
+verify	Reviewed check 11	2026-12-10T21:57:03.9590639Z [36;1mtimeout 130 bash -c "timeout 120 python3 -I -B upstream/ilang_grammar_validator.py --lint report/vectors/tv3/tv3-document.md --json --strict" > out/11.log 2>&1[0m
+verify	Reviewed check 11	2026-12-10T21:57:03.9592182Z [36;1mrc=$?[0m
+verify	Reviewed check 11	2026-12-10T21:57:03.9592666Z [36;1mcat out/11.log[0m
+verify	Reviewed check 11	2026-12-10T21:57:03.9593211Z [36;1mecho "$rc" > out/11.exit[0m
+verify	Reviewed check 11	2026-12-10T21:57:03.9593782Z [36;1mexit 0[0m
+verify	Reviewed check 11	2026-12-10T21:57:03.9622889Z shell: /usr/bin/bash -e {0}
+verify	Reviewed check 11	2026-12-10T21:57:03.9623432Z env:
+verify	Reviewed check 11	2026-12-10T21:57:03.9623894Z   GIT_TERMINAL_PROMPT: 0
+verify	Reviewed check 11	2026-12-10T21:57:03.9624461Z   PYTHONDONTWRITEBYTECODE: 1
+verify	Reviewed check 11	2026-12-10T21:57:03.9625025Z ##[endgroup]
+verify	Reviewed check 11	2026-12-10T21:57:04.0139940Z {
+verify	Reviewed check 11	2026-12-10T21:57:04.0140835Z   "files": [
+verify	Reviewed check 11	2026-12-10T21:57:04.0141569Z     {
+verify	Reviewed check 11	2026-12-10T21:57:04.0142376Z       "file": "report/vectors/tv3/tv3-document.md",
+verify	Reviewed check 11	2026-12-10T21:57:04.0143248Z       "mode": "raw",
+verify	Reviewed check 11	2026-12-10T21:57:04.0143745Z       "errors": 0,
+verify	Reviewed check 11	2026-12-10T21:57:04.0144331Z       "warnings": 0,
+verify	Reviewed check 11	2026-12-10T21:57:04.0144837Z       "fences_linted": 0,
+verify	Reviewed check 11	2026-12-10T21:57:04.0145617Z       "fences_skipped": 0,
+verify	Reviewed check 11	2026-12-10T21:57:04.0146193Z       "tolerated_annotations": 0,
+verify	Reviewed check 11	2026-12-10T21:57:04.0146781Z       "findings": []
+verify	Reviewed check 11	2026-12-10T21:57:04.0147366Z     }
+verify	Reviewed check 11	2026-12-10T21:57:04.0148116Z   ],
+verify	Reviewed check 11	2026-12-10T21:57:04.0148774Z   "errors": 0,
+verify	Reviewed check 11	2026-12-10T21:57:04.0149471Z   "warnings": 0
+verify	Reviewed check 11	2026-12-10T21:57:04.0150120Z }
+verify	Reviewed check 12	﻿2026-12-10T21:57:04.0193299Z ##[group]Run set +e
+verify	Reviewed check 12	2026-12-10T21:57:04.0193858Z [36;1mset +e[0m
+verify	Reviewed check 12	2026-12-10T21:57:04.0195430Z [36;1mtimeout 130 bash -c "timeout 120 python3 -I -B upstream/ilang_grammar_validator.py --lint report/vectors/tv3/tv3-negative-unquoted-comma.md --json --strict" > out/12.log 2>&1[0m
+verify	Reviewed check 12	2026-12-10T21:57:04.0196931Z [36;1mrc=$?[0m
+verify	Reviewed check 12	2026-12-10T21:57:04.0197424Z [36;1mcat out/12.log[0m
+verify	Reviewed check 12	2026-12-10T21:57:04.0197966Z [36;1mecho "$rc" > out/12.exit[0m
+verify	Reviewed check 12	2026-12-10T21:57:04.0198530Z [36;1mexit 0[0m
+verify	Reviewed check 12	2026-12-10T21:57:04.0228058Z shell: /usr/bin/bash -e {0}
+verify	Reviewed check 12	2026-12-10T21:57:04.0228595Z env:
+verify	Reviewed check 12	2026-12-10T21:57:04.0229280Z   GIT_TERMINAL_PROMPT: 0
+verify	Reviewed check 12	2026-12-10T21:57:04.0229866Z   PYTHONDONTWRITEBYTECODE: 1
+verify	Reviewed check 12	2026-12-10T21:57:04.0230427Z ##[endgroup]
+verify	Reviewed check 12	2026-12-10T21:57:04.0739941Z {
+verify	Reviewed check 12	2026-12-10T21:57:04.0740773Z   "files": [
+verify	Reviewed check 12	2026-12-10T21:57:04.0741462Z     {
+verify	Reviewed check 12	2026-12-10T21:57:04.0742546Z       "file": "report/vectors/tv3/tv3-negative-unquoted-comma.md",
+verify	Reviewed check 12	2026-12-10T21:57:04.0743882Z       "mode": "raw",
+verify	Reviewed check 12	2026-12-10T21:57:04.0744684Z       "errors": 0,
+verify	Reviewed check 12	2026-12-10T21:57:04.0745612Z       "warnings": 0,
+verify	Reviewed check 12	2026-12-10T21:57:04.0746377Z       "fences_linted": 0,
+verify	Reviewed check 12	2026-12-10T21:57:04.0747301Z       "fences_skipped": 0,
+verify	Reviewed check 12	2026-12-10T21:57:04.0748124Z       "tolerated_annotations": 0,
+verify	Reviewed check 12	2026-12-10T21:57:04.0748980Z       "findings": []
+verify	Reviewed check 12	2026-12-10T21:57:04.0749456Z     }
+verify	Reviewed check 12	2026-12-10T21:57:04.0749887Z   ],
+verify	Reviewed check 12	2026-12-10T21:57:04.0750318Z   "errors": 0,
+verify	Reviewed check 12	2026-12-10T21:57:04.0750781Z   "warnings": 0
+verify	Reviewed check 12	2026-12-10T21:57:04.0751242Z }
+verify	Reviewed check 13	﻿2026-12-10T21:57:04.0811847Z ##[group]Run set +e
+verify	Reviewed check 13	2026-12-10T21:57:04.0812392Z [36;1mset +e[0m
+verify	Reviewed check 13	2026-12-10T21:57:04.0813744Z [36;1mtimeout 130 bash -c "timeout 120 python3 -I -B upstream/ilang_grammar_validator.py --lint report/vectors/tv3/tv3-aux-log-toplevel.md --json --strict" > out/13.log 2>&1[0m
+verify	Reviewed check 13	2026-12-10T21:57:04.0815197Z [36;1mrc=$?[0m
+verify	Reviewed check 13	2026-12-10T21:57:04.0815859Z [36;1mcat out/13.log[0m
+verify	Reviewed check 13	2026-12-10T21:57:04.0816423Z [36;1mecho "$rc" > out/13.exit[0m
+verify	Reviewed check 13	2026-12-10T21:57:04.0816983Z [36;1mexit 0[0m
+verify	Reviewed check 13	2026-12-10T21:57:04.0846506Z shell: /usr/bin/bash -e {0}
+verify	Reviewed check 13	2026-12-10T21:57:04.0847046Z env:
+verify	Reviewed check 13	2026-12-10T21:57:04.0847502Z   GIT_TERMINAL_PROMPT: 0
+verify	Reviewed check 13	2026-12-10T21:57:04.0848067Z   PYTHONDONTWRITEBYTECODE: 1
+verify	Reviewed check 13	2026-12-10T21:57:04.0848624Z ##[endgroup]
+verify	Reviewed check 13	2026-12-10T21:57:04.1361270Z {
+verify	Reviewed check 13	2026-12-10T21:57:04.1362200Z   "files": [
+verify	Reviewed check 13	2026-12-10T21:57:04.1362934Z     {
+verify	Reviewed check 13	2026-12-10T21:57:04.1363738Z       "file": "report/vectors/tv3/tv3-aux-log-toplevel.md",
+verify	Reviewed check 13	2026-12-10T21:57:04.1364467Z       "mode": "raw",
+verify	Reviewed check 13	2026-12-10T21:57:04.1364966Z       "errors": 1,
+verify	Reviewed check 13	2026-12-10T21:57:04.1365802Z       "warnings": 0,
+verify	Reviewed check 13	2026-12-10T21:57:04.1366303Z       "fences_linted": 0,
+verify	Reviewed check 13	2026-12-10T21:57:04.1367226Z       "fences_skipped": 0,
+verify	Reviewed check 13	2026-12-10T21:57:04.1368066Z       "tolerated_annotations": 0,
+verify	Reviewed check 13	2026-12-10T21:57:04.1369026Z       "findings": [
+verify	Reviewed check 13	2026-12-10T21:57:04.1369494Z         {
+verify	Reviewed check 13	2026-12-10T21:57:04.1369947Z           "level": "ERROR",
+verify	Reviewed check 13	2026-12-10T21:57:04.1370472Z           "line": 3,
+verify	Reviewed check 13	2026-12-10T21:57:04.1370967Z           "code": "E300",
+verify	Reviewed check 13	2026-12-10T21:57:04.1372092Z           "message": "operation target `deploy` is not an @ENTITY (v3.0 §2.2; BATC/Π excepted)"
+verify	Reviewed check 13	2026-12-10T21:57:04.1372971Z         }
+verify	Reviewed check 13	2026-12-10T21:57:04.1373396Z       ]
+verify	Reviewed check 13	2026-12-10T21:57:04.1373815Z     }
+verify	Reviewed check 13	2026-12-10T21:57:04.1374243Z   ],
+verify	Reviewed check 13	2026-12-10T21:57:04.1374675Z   "errors": 1,
+verify	Reviewed check 13	2026-12-10T21:57:04.1375142Z   "warnings": 0
+verify	Reviewed check 13	2026-12-10T21:57:04.1375758Z }
+verify	Summarize exit codes	﻿2026-12-10T21:57:04.1420234Z ##[group]Run for f in out/*.exit; do printf "%s=" "$f"; cat "$f"; done
+verify	Summarize exit codes	2026-12-10T21:57:04.1421234Z [36;1mfor f in out/*.exit; do printf "%s=" "$f"; cat "$f"; done[0m
+verify	Summarize exit codes	2026-12-10T21:57:04.1450666Z shell: /usr/bin/bash -e {0}
+verify	Summarize exit codes	2026-12-10T21:57:04.1451202Z env:
+verify	Summarize exit codes	2026-12-10T21:57:04.1451693Z   GIT_TERMINAL_PROMPT: 0
+verify	Summarize exit codes	2026-12-10T21:57:04.1452279Z   PYTHONDONTWRITEBYTECODE: 1
+verify	Summarize exit codes	2026-12-10T21:57:04.1452821Z ##[endgroup]
+verify	Summarize exit codes	2026-12-10T21:57:04.1522453Z out/01.exit=0
+verify	Summarize exit codes	2026-12-10T21:57:04.1544891Z out/02.exit=0
+verify	Summarize exit codes	2026-12-10T21:57:04.1566791Z out/03.exit=0
+verify	Summarize exit codes	2026-12-10T21:57:04.1588307Z out/04.exit=0
+verify	Summarize exit codes	2026-12-10T21:57:04.1612016Z out/05.exit=1
+verify	Summarize exit codes	2026-12-10T21:57:04.1634241Z out/06.exit=1
+verify	Summarize exit codes	2026-12-10T21:57:04.1656534Z out/07.exit=0
+verify	Summarize exit codes	2026-12-10T21:57:04.1678246Z out/08.exit=0
+verify	Summarize exit codes	2026-12-10T21:57:04.1699252Z out/09.exit=0
+verify	Summarize exit codes	2026-12-10T21:57:04.1719898Z out/10.exit=0
+verify	Summarize exit codes	2026-12-10T21:57:04.1740265Z out/11.exit=0
+verify	Summarize exit codes	2026-12-10T21:57:04.1760925Z out/12.exit=0
+verify	Summarize exit codes	2026-12-10T21:57:04.1781624Z out/13.exit=1
+verify	Complete job	﻿2026-12-10T21:57:04.1854015Z Cleaning up orphan processes

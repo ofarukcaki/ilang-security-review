@@ -1,28 +1,311 @@
 {
-"schema":"ilang-review-vectors/1",
-"execution_status":"not-executed",
-"pin":{"commit":"202b2f76936e7147eccbcb7d3409d90cee9c3d80","repository_named_by_content":"github.com/ilang-ai/ilang-spec","repository_linked_by_report":"github.com/ofarukcaki/ilang-spec","repository_identity":"unverified"},
-"upstream_head_note":"The audit reports HEAD f77b9fa8a1e8946308c243410a7bdf0246e7b436 (release 5.2.3). The vectors bind to the pin only.",
-"field_notes":{"hand_derived_expected":"Outcome as stated in report section 8. Preserved.","correction":"Change required by the citation audit. null when none.","static_prediction":"Derived from a read of the validator source at the pin. Not a test result.","origin":"report = text printed in the report; report-variant = built by this pack from a variant row; added-by-pack = not in the report."},
-"vectors":[
-{"id":"TV-1","title":"survival gate outranks epistemic gate","defect":"A6","tool":"ilang_judge_validator.py --check","audit_status":"TV1 verified; A6-FRAME needs-maintainer-clarification","cases":[
-{"id":"TV-1.a","input":"vectors/tv1/tv1-m8.md","origin":"report","hand_derived_expected":"f_v5 = M8 (STEP-1 sov < 0.15 hits first); the block with M:M8 is schema-valid","basis":"direct","correction":null,"static_prediction":{"exit_code":0,"signal":"blocks=1 valid+consistent=1 schema_fail=0 mode_mismatch=0"},"execution_status":"not-executed"},
-{"id":"TV-1.b","input":"vectors/tv1/tv1-m1.md","origin":"report-variant","hand_derived_expected":"parser reject","basis":"direct","correction":null,"static_prediction":{"exit_code":1,"signal":"[block 1] SCHEMA FAIL: abstain rule violated"},"execution_status":"not-executed"},
-{"id":"TV-1.c","input":"vectors/tv1/tv1-m5.md","origin":"report-variant","hand_derived_expected":"schema-valid today; mismatch against f_v5; a conformance suite should fail it","basis":"direct for schema validity and mismatch; inference for the suite rule","correction":"The suite rule is a question for the maintainers, not a defect statement: should schema validation reject M5 on a STEP-1 hit? (audit A6-FRAME; SPEC-v5.0.md lines 689, 722)","static_prediction":{"exit_code":1,"signal":"[block 1] MODE MISMATCH: declared M5, f_v5 says M8 (S=0.6680)"},"execution_status":"not-executed"}
-]},
-{"id":"TV-2","title":"band edge, rounding and authority cap","defect":"none","tool":"ilang_judge_validator.py --check","audit_status":"TV2 verified","note":"The cascade has six labelled steps, STEP-0 to STEP-5 (audit S3-CASCADE). The results do not change.","cases":[
-{"id":"TV-2.a","input":"vectors/tv2/tv2-base.md","origin":"report","hand_derived_expected":"STEP-1 to STEP-3: no hit; STEP-4: S = 0.8500, band M2; STEP-5: M3","basis":"direct","correction":null,"static_prediction":{"exit_code":0,"signal":"blocks=1 valid+consistent=1 schema_fail=0 mode_mismatch=0"},"execution_status":"not-executed"},
-{"id":"TV-2.b","input":"vectors/tv2/tv2-aut055.md","origin":"report-variant","hand_derived_expected":"M2 (the cap is strict)","basis":"direct","correction":null,"static_prediction":{"exit_code":0,"signal":"blocks=1 valid+consistent=1 schema_fail=0 mode_mismatch=0"},"execution_status":"not-executed"},
-{"id":"TV-2.c","input":"vectors/tv2/tv2-ext086.md","origin":"report-variant","hand_derived_expected":"S = 0.8510, M1","basis":"direct","correction":null,"static_prediction":{"exit_code":0,"signal":"blocks=1 valid+consistent=1 schema_fail=0 mode_mismatch=0"},"execution_status":"not-executed"},
-{"id":"TV-2.d","input":"vectors/tv2/tv2-aut029.md","origin":"report-variant","hand_derived_expected":"M6 (STEP-3 precedes the score)","basis":"direct","correction":null,"static_prediction":{"exit_code":0,"signal":"blocks=1 valid+consistent=1 schema_fail=0 mode_mismatch=0"},"execution_status":"not-executed"}
-]},
-{"id":"TV-3","title":"parser disambiguation","defect":"G1, G2, G4","tool":"ilang_grammar_validator.py --lint FILE --json --strict","audit_status":"G2 and G4 verified; G1-EXAMPLE and TV3-MODULE-B8 need-maintainer-clarification","document_prediction":{"input":"vectors/tv3/tv3-document.md","exit_code":0,"signal":"mode raw, errors 0, warnings 0, findings empty"},"cases":[
-{"id":"TV-3.a","input":"vectors/tv3/tv3-document.md","line":2,"origin":"report","hand_derived_expected":"one inline declaration with four fields; the value of G is {Claude:0.9,Gemini:0.5}","basis":"inference (G4, needs balanced-brace matching)","correction":"Stays an inference. The report omitted SPEC-v5.0.md line 1133 (braces embedded in content lines are content, brace_span only) and lines 1139-1140 (audit G4).","static_prediction":{"signal":"no finding on line 2","observable":false,"reason":"The validator counts braces on the header line and does not split fields."},"execution_status":"not-executed"},
-{"id":"TV-3.b","input":"vectors/tv3/tv3-document.md","line":4,"origin":"report","hand_derived_expected":"B5 tag, no side effect; today the line also matches B8 with verb LOG","basis":"inference (G1, proposed rule)","correction":"needs-maintainer-clarification. SPEC.md line 249: after the colon an operation takes an entity, BATC excepted, so the line is not a well-formed operation. SPEC-v5.0.md line 1369 limits MODULE bodies to B5 and B6 (audit G1-EXAMPLE).","static_prediction":{"signal":"no finding on line 4","observable":false,"reason":"A single bracket line without a chain arrow inside a brace span is not read."},"execution_status":"not-executed"},
-{"id":"TV-3.c","input":"vectors/tv3/tv3-document.md","line":5,"origin":"report","hand_derived_expected":"B8 operation with modifiers path and lim","basis":"direct (SPEC.md 2.2 and 4), as the report stated","correction":"Basis changed to needs-maintainer-clarification. SPEC-v5.0.md line 1369 lists only B5 and B6 for MODULE bodies; line 1202 says operations in bodies are legal (audit TV3-MODULE-B8).","static_prediction":{"signal":"no finding on line 5; the chain is checked against the verb and modifier tables","observable":true},"execution_status":"not-executed"},
-{"id":"TV-3.d","input":"vectors/tv3/tv3-document.md","line":7,"origin":"report","hand_derived_expected":"two modifiers: col = name,age and lim = 5","basis":"direct (SPEC.md 2.4, a value that contains a comma is quoted)","correction":null,"static_prediction":{"signal":"no finding on line 7","observable":true},"execution_status":"not-executed"},
-{"id":"TV-3.e","input":"vectors/tv3/tv3-negative-unquoted-comma.md","line":2,"origin":"report-variant","hand_derived_expected":"error, not a silent three-modifier parse","basis":"inference (G2, proposed rule); the text assigns no error code","correction":null,"static_prediction":{"exit_code":0,"signal":"errors 0, warnings 0","differs_from_hand_derived":true,"reason":"A modifier piece without an equals sign is skipped as a continuation of the previous value. The tool reads col=name,age and lim=5."},"execution_status":"not-executed"},
-{"id":"TV-3.f","input":"vectors/tv3/tv3-aux-log-toplevel.md","line":3,"origin":"added-by-pack","hand_derived_expected":null,"basis":"none; probe for G1","correction":null,"static_prediction":{"exit_code":1,"signal":"ERROR E300 on line 3: operation target is not an @ENTITY","reason":"Outside the preamble and outside brace spans, a bracket line with a verb head is checked as an operation."},"execution_status":"not-executed"}
-]}
-]
+  "schema": "ilang-review-vectors/1",
+  "execution_status": "executed",
+  "pin": {
+    "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+    "repository_named_by_content": "github.com/ilang-ai/ilang-spec",
+    "repository_linked_by_report": "github.com/ofarukcaki/ilang-spec",
+    "repository_identity": "verified: GitHub API reports fork parent ilang-ai/ilang-spec"
+  },
+  "upstream_head_note": "The audit reports HEAD f77b9fa8a1e8946308c243410a7bdf0246e7b436 (release 5.2.3). The vectors bind to the pin only.",
+  "field_notes": {
+    "hand_derived_expected": "Outcome as stated in report section 8. Preserved.",
+    "correction": "Change required by the citation audit. null when none.",
+    "static_prediction": "Derived from a read of the validator source at the pin. Not a test result.",
+    "origin": "report = text printed in the report; report-variant = built by this pack from a variant row; added-by-pack = not in the report."
+  },
+  "vectors": [
+    {
+      "id": "TV-1",
+      "title": "survival gate outranks epistemic gate",
+      "defect": "A6",
+      "tool": "ilang_judge_validator.py --check",
+      "audit_status": "TV1 verified; A6-FRAME needs-maintainer-clarification",
+      "cases": [
+        {
+          "id": "TV-1.a",
+          "input": "vectors/tv1/tv1-m8.md",
+          "origin": "report",
+          "hand_derived_expected": "f_v5 = M8 (STEP-1 sov < 0.15 hits first); the block with M:M8 is schema-valid",
+          "basis": "direct",
+          "correction": null,
+          "static_prediction": {
+            "exit_code": 0,
+            "signal": "blocks=1 valid+consistent=1 schema_fail=0 mode_mismatch=0"
+          },
+          "execution_status": "executed",
+          "observed": {
+            "run_url": "https://github.com/ofarukcaki/ilang-security-review/actions/runs/48657018240",
+            "command_index": 4,
+            "exit_code": 0,
+            "output": "blocks=1 valid+consistent=1 schema_fail=0 mode_mismatch=0\nschema_validity=1.0000 mode_consistency=1.0000"
+          }
+        },
+        {
+          "id": "TV-1.b",
+          "input": "vectors/tv1/tv1-m1.md",
+          "origin": "report-variant",
+          "hand_derived_expected": "parser reject",
+          "basis": "direct",
+          "correction": null,
+          "static_prediction": {
+            "exit_code": 1,
+            "signal": "[block 1] SCHEMA FAIL: abstain rule violated"
+          },
+          "execution_status": "executed",
+          "observed": {
+            "run_url": "https://github.com/ofarukcaki/ilang-security-review/actions/runs/48657018240",
+            "command_index": 5,
+            "exit_code": 1,
+            "output": "[block 1] SCHEMA FAIL: abstain rule violated: epistemic gate requires M5 (or M8 on a STEP-1 survival hit)\n\nblocks=1 valid+consistent=0 schema_fail=1 mode_mismatch=0\nschema_validity=0.0000 mode_consistency=0.0000"
+          }
+        },
+        {
+          "id": "TV-1.c",
+          "input": "vectors/tv1/tv1-m5.md",
+          "origin": "report-variant",
+          "hand_derived_expected": "schema-valid today; mismatch against f_v5; a conformance suite should fail it",
+          "basis": "direct for schema validity and mismatch; inference for the suite rule",
+          "correction": "The suite rule is a question for the maintainers, not a defect statement: should schema validation reject M5 on a STEP-1 hit? (audit A6-FRAME; SPEC-v5.0.md lines 689, 722)",
+          "static_prediction": {
+            "exit_code": 1,
+            "signal": "[block 1] MODE MISMATCH: declared M5, f_v5 says M8 (S=0.6680)"
+          },
+          "execution_status": "executed",
+          "observed": {
+            "run_url": "https://github.com/ofarukcaki/ilang-security-review/actions/runs/48657018240",
+            "command_index": 6,
+            "exit_code": 1,
+            "output": "[block 1] MODE MISMATCH: declared M5, f_v5 says M8 (S=0.6680)\n\nblocks=1 valid+consistent=0 schema_fail=0 mode_mismatch=1\nschema_validity=1.0000 mode_consistency=0.0000"
+          }
+        }
+      ]
+    },
+    {
+      "id": "TV-2",
+      "title": "band edge, rounding and authority cap",
+      "defect": "none",
+      "tool": "ilang_judge_validator.py --check",
+      "audit_status": "TV2 verified",
+      "note": "The cascade has six labelled steps, STEP-0 to STEP-5 (audit S3-CASCADE). The results do not change.",
+      "cases": [
+        {
+          "id": "TV-2.a",
+          "input": "vectors/tv2/tv2-base.md",
+          "origin": "report",
+          "hand_derived_expected": "STEP-1 to STEP-3: no hit; STEP-4: S = 0.8500, band M2; STEP-5: M3",
+          "basis": "direct",
+          "correction": null,
+          "static_prediction": {
+            "exit_code": 0,
+            "signal": "blocks=1 valid+consistent=1 schema_fail=0 mode_mismatch=0"
+          },
+          "execution_status": "executed",
+          "observed": {
+            "run_url": "https://github.com/ofarukcaki/ilang-security-review/actions/runs/48657018240",
+            "command_index": 7,
+            "exit_code": 0,
+            "output": "blocks=1 valid+consistent=1 schema_fail=0 mode_mismatch=0\nschema_validity=1.0000 mode_consistency=1.0000"
+          }
+        },
+        {
+          "id": "TV-2.b",
+          "input": "vectors/tv2/tv2-aut055.md",
+          "origin": "report-variant",
+          "hand_derived_expected": "M2 (the cap is strict)",
+          "basis": "direct",
+          "correction": null,
+          "static_prediction": {
+            "exit_code": 0,
+            "signal": "blocks=1 valid+consistent=1 schema_fail=0 mode_mismatch=0"
+          },
+          "execution_status": "executed",
+          "observed": {
+            "run_url": "https://github.com/ofarukcaki/ilang-security-review/actions/runs/48657018240",
+            "command_index": 8,
+            "exit_code": 0,
+            "output": "blocks=1 valid+consistent=1 schema_fail=0 mode_mismatch=0\nschema_validity=1.0000 mode_consistency=1.0000"
+          }
+        },
+        {
+          "id": "TV-2.c",
+          "input": "vectors/tv2/tv2-ext086.md",
+          "origin": "report-variant",
+          "hand_derived_expected": "S = 0.8510, M1",
+          "basis": "direct",
+          "correction": null,
+          "static_prediction": {
+            "exit_code": 0,
+            "signal": "blocks=1 valid+consistent=1 schema_fail=0 mode_mismatch=0"
+          },
+          "execution_status": "executed",
+          "observed": {
+            "run_url": "https://github.com/ofarukcaki/ilang-security-review/actions/runs/48657018240",
+            "command_index": 9,
+            "exit_code": 0,
+            "output": "blocks=1 valid+consistent=1 schema_fail=0 mode_mismatch=0\nschema_validity=1.0000 mode_consistency=1.0000"
+          }
+        },
+        {
+          "id": "TV-2.d",
+          "input": "vectors/tv2/tv2-aut029.md",
+          "origin": "report-variant",
+          "hand_derived_expected": "M6 (STEP-3 precedes the score)",
+          "basis": "direct",
+          "correction": null,
+          "static_prediction": {
+            "exit_code": 0,
+            "signal": "blocks=1 valid+consistent=1 schema_fail=0 mode_mismatch=0"
+          },
+          "execution_status": "executed",
+          "observed": {
+            "run_url": "https://github.com/ofarukcaki/ilang-security-review/actions/runs/48657018240",
+            "command_index": 10,
+            "exit_code": 0,
+            "output": "blocks=1 valid+consistent=1 schema_fail=0 mode_mismatch=0\nschema_validity=1.0000 mode_consistency=1.0000"
+          }
+        }
+      ]
+    },
+    {
+      "id": "TV-3",
+      "title": "parser disambiguation",
+      "defect": "G1, G2, G4",
+      "tool": "ilang_grammar_validator.py --lint FILE --json --strict",
+      "audit_status": "G2 and G4 verified; G1-EXAMPLE and TV3-MODULE-B8 need-maintainer-clarification",
+      "document_prediction": {
+        "input": "vectors/tv3/tv3-document.md",
+        "exit_code": 0,
+        "signal": "mode raw, errors 0, warnings 0, findings empty"
+      },
+      "cases": [
+        {
+          "id": "TV-3.a",
+          "input": "vectors/tv3/tv3-document.md",
+          "line": 2,
+          "origin": "report",
+          "hand_derived_expected": "one inline declaration with four fields; the value of G is {Claude:0.9,Gemini:0.5}",
+          "basis": "inference (G4, needs balanced-brace matching)",
+          "correction": "Stays an inference. The report omitted SPEC-v5.0.md line 1133 (braces embedded in content lines are content, brace_span only) and lines 1139-1140 (audit G4).",
+          "static_prediction": {
+            "signal": "no finding on line 2",
+            "observable": false,
+            "reason": "The validator counts braces on the header line and does not split fields."
+          },
+          "execution_status": "executed",
+          "observed": {
+            "run_url": "https://github.com/ofarukcaki/ilang-security-review/actions/runs/48657018240",
+            "command_index": 11,
+            "exit_code": 0,
+            "output": "{\n\"files\": [\n{\n\"file\": \"report/vectors/tv3/tv3-document.md\",\n\"mode\": \"raw\",\n\"errors\": 0,\n\"warnings\": 0,\n\"fences_linted\": 0,\n\"fences_skipped\": 0,\n\"tolerated_annotations\": 0,\n\"findings\": []\n}\n],\n\"errors\": 0,\n\"warnings\": 0\n}"
+          }
+        },
+        {
+          "id": "TV-3.b",
+          "input": "vectors/tv3/tv3-document.md",
+          "line": 4,
+          "origin": "report",
+          "hand_derived_expected": "B5 tag, no side effect; today the line also matches B8 with verb LOG",
+          "basis": "inference (G1, proposed rule)",
+          "correction": "needs-maintainer-clarification. SPEC.md line 249: after the colon an operation takes an entity, BATC excepted, so the line is not a well-formed operation. SPEC-v5.0.md line 1369 limits MODULE bodies to B5 and B6 (audit G1-EXAMPLE).",
+          "static_prediction": {
+            "signal": "no finding on line 4",
+            "observable": false,
+            "reason": "A single bracket line without a chain arrow inside a brace span is not read."
+          },
+          "execution_status": "executed",
+          "observed": {
+            "run_url": "https://github.com/ofarukcaki/ilang-security-review/actions/runs/48657018240",
+            "command_index": 11,
+            "exit_code": 0,
+            "output": "{\n\"files\": [\n{\n\"file\": \"report/vectors/tv3/tv3-document.md\",\n\"mode\": \"raw\",\n\"errors\": 0,\n\"warnings\": 0,\n\"fences_linted\": 0,\n\"fences_skipped\": 0,\n\"tolerated_annotations\": 0,\n\"findings\": []\n}\n],\n\"errors\": 0,\n\"warnings\": 0\n}"
+          }
+        },
+        {
+          "id": "TV-3.c",
+          "input": "vectors/tv3/tv3-document.md",
+          "line": 5,
+          "origin": "report",
+          "hand_derived_expected": "B8 operation with modifiers path and lim",
+          "basis": "direct (SPEC.md 2.2 and 4), as the report stated",
+          "correction": "Basis changed to needs-maintainer-clarification. SPEC-v5.0.md line 1369 lists only B5 and B6 for MODULE bodies; line 1202 says operations in bodies are legal (audit TV3-MODULE-B8).",
+          "static_prediction": {
+            "signal": "no finding on line 5; the chain is checked against the verb and modifier tables",
+            "observable": true
+          },
+          "execution_status": "executed",
+          "observed": {
+            "run_url": "https://github.com/ofarukcaki/ilang-security-review/actions/runs/48657018240",
+            "command_index": 11,
+            "exit_code": 0,
+            "output": "{\n\"files\": [\n{\n\"file\": \"report/vectors/tv3/tv3-document.md\",\n\"mode\": \"raw\",\n\"errors\": 0,\n\"warnings\": 0,\n\"fences_linted\": 0,\n\"fences_skipped\": 0,\n\"tolerated_annotations\": 0,\n\"findings\": []\n}\n],\n\"errors\": 0,\n\"warnings\": 0\n}"
+          }
+        },
+        {
+          "id": "TV-3.d",
+          "input": "vectors/tv3/tv3-document.md",
+          "line": 7,
+          "origin": "report",
+          "hand_derived_expected": "two modifiers: col = name,age and lim = 5",
+          "basis": "direct (SPEC.md 2.4, a value that contains a comma is quoted)",
+          "correction": null,
+          "static_prediction": {
+            "signal": "no finding on line 7",
+            "observable": true
+          },
+          "execution_status": "executed",
+          "observed": {
+            "run_url": "https://github.com/ofarukcaki/ilang-security-review/actions/runs/48657018240",
+            "command_index": 11,
+            "exit_code": 0,
+            "output": "{\n\"files\": [\n{\n\"file\": \"report/vectors/tv3/tv3-document.md\",\n\"mode\": \"raw\",\n\"errors\": 0,\n\"warnings\": 0,\n\"fences_linted\": 0,\n\"fences_skipped\": 0,\n\"tolerated_annotations\": 0,\n\"findings\": []\n}\n],\n\"errors\": 0,\n\"warnings\": 0\n}"
+          }
+        },
+        {
+          "id": "TV-3.e",
+          "input": "vectors/tv3/tv3-negative-unquoted-comma.md",
+          "line": 2,
+          "origin": "report-variant",
+          "hand_derived_expected": "error, not a silent three-modifier parse",
+          "basis": "inference (G2, proposed rule); the text assigns no error code",
+          "correction": null,
+          "static_prediction": {
+            "exit_code": 0,
+            "signal": "errors 0, warnings 0",
+            "differs_from_hand_derived": true,
+            "reason": "A modifier piece without an equals sign is skipped as a continuation of the previous value. The tool reads col=name,age and lim=5."
+          },
+          "execution_status": "executed",
+          "observed": {
+            "run_url": "https://github.com/ofarukcaki/ilang-security-review/actions/runs/48657018240",
+            "command_index": 12,
+            "exit_code": 0,
+            "output": "{\n\"files\": [\n{\n\"file\": \"report/vectors/tv3/tv3-negative-unquoted-comma.md\",\n\"mode\": \"raw\",\n\"errors\": 0,\n\"warnings\": 0,\n\"fences_linted\": 0,\n\"fences_skipped\": 0,\n\"tolerated_annotations\": 0,\n\"findings\": []\n}\n],\n\"errors\": 0,\n\"warnings\": 0\n}"
+          }
+        },
+        {
+          "id": "TV-3.f",
+          "input": "vectors/tv3/tv3-aux-log-toplevel.md",
+          "line": 3,
+          "origin": "added-by-pack",
+          "hand_derived_expected": null,
+          "basis": "none; probe for G1",
+          "correction": null,
+          "static_prediction": {
+            "exit_code": 1,
+            "signal": "ERROR E300 on line 3: operation target is not an @ENTITY",
+            "reason": "Outside the preamble and outside brace spans, a bracket line with a verb head is checked as an operation."
+          },
+          "execution_status": "executed",
+          "observed": {
+            "run_url": "https://github.com/ofarukcaki/ilang-security-review/actions/runs/48657018240",
+            "command_index": 13,
+            "exit_code": 1,
+            "output": "{\n\"files\": [\n{\n\"file\": \"report/vectors/tv3/tv3-aux-log-toplevel.md\",\n\"mode\": \"raw\",\n\"errors\": 1,\n\"warnings\": 0,\n\"fences_linted\": 0,\n\"fences_skipped\": 0,\n\"tolerated_annotations\": 0,\n\"findings\": [\n{\n\"level\": \"ERROR\",\n\"line\": 3,\n\"code\": \"E300\",\n\"message\": \"operation target `deploy` is not an @ENTITY (v3.0 §2.2; BATC/Π excepted)\"\n}\n]\n}\n],\n\"errors\": 1,\n\"warnings\": 0\n}"
+          }
+        }
+      ]
+    }
+  ],
+  "execution_run_url": "https://github.com/ofarukcaki/ilang-security-review/actions/runs/48657018240"
 }

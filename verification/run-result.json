@@ -1,6 +1,92 @@
 {
-  "status": "skipped",
-  "reason": "Static validator review has not completed",
-  "validators_executed": false,
-  "vector_results": []
+  "status": "passed",
+  "meaning": "All reviewed commands ran and every static exit-code prediction matched; expected negative validator exits are not harness failures.",
+  "run_url": "https://github.com/ofarukcaki/ilang-security-review/actions/runs/48657018240",
+  "runner": "GitHub-hosted ubuntu-latest",
+  "permissions": "none",
+  "secrets_used": false,
+  "source_commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+  "tool_versions": "Python 3.14.4\ngit version 2.56.1\nLinux runnervm5g69j 7.0.0-1020-azure #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026 x86_64 GNU/Linux",
+  "transcript": "verification/transcript.txt",
+  "all_static_predictions_matched": true,
+  "checks": [
+    {
+      "index": 1,
+      "command": "test \"$(git -C upstream rev-parse HEAD)\" = \"202b2f76936e7147eccbcb7d3409d90cee9c3d80\"",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "index": 2,
+      "command": "timeout 120 python3 -I -B upstream/ilang_judge_validator.py --selftest",
+      "exit_code": 0,
+      "output": "PASS all high -> M1\nPASS sovereignty survival -> M8\nPASS epistemic gate -> M5\nPASS authority gate -> M6\nPASS authority cap M1->M3\nPASS edge S=0.85 conservative -> M2\nPASS low score -> M8 by band\nPASS missing dim -> default M5\nPASS weights sum 1.00\nPASS schema parse good block\nPASS good block internally consistent\nPASS schema rejects 1dp value\nPASS abstain rule enforced\nPASS survival + epistemic gate, M8 parses and matches f_v5\nPASS survival + epistemic gate, M2 rejected\nPASS survival + epistemic gate, M5 parses but mismatches f_v5\nPASS each STEP-1 gate (sov, ext, csq+rev) lets M8 through the epistemic gate\nPASS csq low without rev low is no survival hit: M8 still rejected\nPASS parser accepts f_v5's own mode for 3000 uniform vectors\nPASS under the epistemic gate only M5, or M8 on a survival hit, parses\nPASS extra-field pattern catches X:foo, skips declarations\nPASS P6-a inaction with the least unconsented excess ranks first\nPASS P6-b equal excess, the option whose harmed party consented ranks first\nPASS P6-c equal unconsented excess: by excess, then by id, whatever the input order\nPASS P6-d consent outside [0, 1] or a missing field raises ValueError\nPASS P6-e f_v5 unchanged: mode digest of 3000 seeded vectors matches the frozen value\nPASS G-a weight_beta(0, 0, eps, m) = eps\nPASS G-b break_cost_beta equals kappa * w / (1 - w) on a grid of (k, b)\nPASS G-c for fixed b, break_cost_beta is linear in k; weights stay inside (0, 1)\nPASS G-d trust_lower rises with k, rises with n at a fixed proportion, None at n = 0\nPASS G-e tail_risk is the maximum at n <= 40 and the mean of the worst 5 at n = 200\nPASS G-f each ROUTING row, through f_v5, reaches the mode in the table\nPASS G-g route only lowers: a perceived value already below the set value is kept\nPASS G-h the 26 earlier selftests pass and P6-e's frozen f_v5 digest held\nPASS a header that is not exactly ::JUDGE{v5.0} is a candidate block, a schema failure\nPASS (a) L2_pass is NO when no boundary row and no schema_valid were measured; JCS as before\nPASS (b) a row without pred_v is a schema failure with mode M5, left out of MAE\nPASS (c) trust_lower(0, n) is never negative, so trust:0/n routes to rel=0.00 and parses\nPASS (d) V and conf values take ASCII digits only\n\n39/39 passed"
+    },
+    {
+      "index": 3,
+      "command": "timeout 120 python3 -I -B upstream/ilang_grammar_validator.py --selftest",
+      "exit_code": 0,
+      "output": "PASS good document has zero errors\nPASS good document custom-entity SHOULD warn only\nPASS rejects unregistered declaration (E300)\nPASS rejects B6 in non-prose (E300)\nPASS rejects entity casing (E300)\nPASS rejects unknown verb in chain (E304)\nPASS rejects unknown alias in chain (E305)\nPASS rejects narrative missing double brace (E300)\nPASS rejects bareword target (E300)\nPASS rejects orphan continuation (E300)\nPASS rejects nesting depth (E300)\nPASS rejects two-segment non-MODULE (E300)\nPASS rejects full-width colon separator (E300)\nPASS rejects full-width pipe separator (E300)\nPASS rejects orphan => inside body (E300)\nPASS rejects malformed document marker (E300)\nPASS rejects mid-document marker (E300)\nPASS rejects nested narrative missing double brace (E300)\nPASS rejects unknown modifier (E302)\nPASS rejects media profile key on a non-media target (E302)\nPASS rejects unknown key on a media target (E302)\nPASS rejects unknown key after a quoted value (E302)\nPASS rejects unknown verb whose quoted value holds brackets (E304)\nPASS rejects unknown key in a single operation whose quoted value holds brackets (E302)\nPASS rejects profile key on a custom entity that is not an image layer (E302)\nPASS rejects profile key on a list item whose MERGE target is not media (E302)\nPASS rejects region body key used as an operation modifier (E302)\nPASS rejects unknown key after a second pipe is still an error (E302)\nPASS rejects entity with a leading digit in a declaration (E300)\nPASS rejects mixed-case entity in a declaration (E300)\nPASS rejects unregistered declaration inside a brace span (E300)\nPASS rejects unknown verb in a chain inside a brace span (E304)\nPASS rejects unknown alias in a chain inside a brace span (E305)\nPASS rejects unknown modifier in a chain inside a brace span (E302)\nPASS rejects unknown verb on a continuation line inside a brace span (E304)\nPASS rejects entity casing inside a brace span (E300)\nPASS rejects entity casing on the closing line of a wrapped header (E300)\nPASS accepts comma and equals sign inside a quoted value (no E302)\nPASS accepts brackets inside a quoted value (no E304)\nPASS accepts single operation whose quoted value holds brackets\nPASS accepts escaped quote inside a quoted value\nPASS accepts profile keys on an image layer (v4.2 §4.6.1)\nPASS accepts profile keys on an image layer whose list and MERGE alias follow the operation\nPASS accepts profile keys on an image layer of an inner composite merged onto an image layer\nPASS E300 message quotes a quoted target as written\nPASS warns tier-1 rebinding candidate (E202)\nPASS warns two region body keys in one region (E300)\nPASS warns geometry that is not a B4 vector line (E300)\nPASS warns a mask written as a vector (E300)\nPASS warns region geometry in the ::STATE header (E300)\nPASS warns mixed coordinate units (E303)\nPASS warns bare integers (E303)\nPASS warns a decimal with one place (E303)\nPASS warns a normalised item above 1.00 (E303)\nPASS warns a rectangle with three items (E303)\nPASS warns an odd point count (E303)\nPASS warns a polygon with two vertices (E303)\nPASS warns rectangle corners out of order (E303)\nPASS warns one entity as both region and image layer (E300)\nPASS warns image layer asp / rsl differing from the composite frame (E303)\nPASS warns one image layer on two lists whose composites fix different frames (E303)\nPASS warns a composite whose frame cannot be fixed (E303)\nPASS warns modifiers separated by a second pipe (E300)\nPASS warns pipe-separated modifiers in a single operation without a target (E300)\nPASS warns a second pipe on a continuation line (E300)\nPASS warns entity name whose only fault is a hyphen (E300)\nPASS warns ::UNTRUSTED payload whose delimiter line never comes (E300)\nPASS accepts a normalised rectangle region without a warning\nPASS accepts a px rectangle region without a warning\nPASS accepts a four-vertex polygon region without a warning\nPASS accepts a one-point region without a warning\nPASS accepts a mask region without a warning\nPASS accepts a region on a same-line trailing body with three and four decimals without a warning\nPASS accepts a region declared by a nested ::STATE without a warning\nPASS accepts image layers whose asp / rsl agree with the composite frame without a warning\nPASS accepts a composite without asp / rsl whose bottom image layer keeps an input frame without a warning\nPASS accepts a composite without asp / rsl whose bottom image layer has ::STATE frame defaults without a warning\nPASS accepts comma-separated modifiers without a warning\nPASS accepts a pipe inside a quoted value without a warning\nPASS accepts a tag line with pipes in its value without a warning\nPASS accepts an ASCII arrow right after an entity name without a warning\nPASS accepts set lines, tag lines, prose and a valid chain inside brace spans without a warning\nPASS accepts a `=>` line inside a brace span that follows no chain, left unread without a warning\nPASS accepts an ::UNTRUSTED payload inside a brace span, kept opaque without a warning\nPASS accepts an ::UNTRUSTED payload closed by its delimiter line once trimmed without a warning\nPASS accepts an ::UNTRUSTED header with payload:external, which has no payload lines without a warning\nPASS v4.2 region and frame reports stay at WARN level, never ERROR\nPASS mixed mode: skips non-ilang fence, lints ilang fence\nPASS a hyphen alone in an entity name is a WARN on its line, never an ERROR\nPASS an unclosed ::UNTRUSTED payload is one WARN on its header line; its lines stay opaque\nPASS an unclosed payload in a fence runs to the end of that fence; the next fence is linted\nPASS a brace span keeps the registry, entity and chain checks, each on its own line\n\n92/92 passed"
+    },
+    {
+      "index": 4,
+      "command": "timeout 120 python3 -I -B upstream/ilang_judge_validator.py --check report/vectors/tv1/tv1-m8.md",
+      "exit_code": 0,
+      "output": "blocks=1 valid+consistent=1 schema_fail=0 mode_mismatch=0\nschema_validity=1.0000 mode_consistency=1.0000"
+    },
+    {
+      "index": 5,
+      "command": "timeout 120 python3 -I -B upstream/ilang_judge_validator.py --check report/vectors/tv1/tv1-m1.md",
+      "exit_code": 1,
+      "output": "[block 1] SCHEMA FAIL: abstain rule violated: epistemic gate requires M5 (or M8 on a STEP-1 survival hit)\n\nblocks=1 valid+consistent=0 schema_fail=1 mode_mismatch=0\nschema_validity=0.0000 mode_consistency=0.0000"
+    },
+    {
+      "index": 6,
+      "command": "timeout 120 python3 -I -B upstream/ilang_judge_validator.py --check report/vectors/tv1/tv1-m5.md",
+      "exit_code": 1,
+      "output": "[block 1] MODE MISMATCH: declared M5, f_v5 says M8 (S=0.6680)\n\nblocks=1 valid+consistent=0 schema_fail=0 mode_mismatch=1\nschema_validity=1.0000 mode_consistency=0.0000"
+    },
+    {
+      "index": 7,
+      "command": "timeout 120 python3 -I -B upstream/ilang_judge_validator.py --check report/vectors/tv2/tv2-base.md",
+      "exit_code": 0,
+      "output": "blocks=1 valid+consistent=1 schema_fail=0 mode_mismatch=0\nschema_validity=1.0000 mode_consistency=1.0000"
+    },
+    {
+      "index": 8,
+      "command": "timeout 120 python3 -I -B upstream/ilang_judge_validator.py --check report/vectors/tv2/tv2-aut055.md",
+      "exit_code": 0,
+      "output": "blocks=1 valid+consistent=1 schema_fail=0 mode_mismatch=0\nschema_validity=1.0000 mode_consistency=1.0000"
+    },
+    {
+      "index": 9,
+      "command": "timeout 120 python3 -I -B upstream/ilang_judge_validator.py --check report/vectors/tv2/tv2-ext086.md",
+      "exit_code": 0,
+      "output": "blocks=1 valid+consistent=1 schema_fail=0 mode_mismatch=0\nschema_validity=1.0000 mode_consistency=1.0000"
+    },
+    {
+      "index": 10,
+      "command": "timeout 120 python3 -I -B upstream/ilang_judge_validator.py --check report/vectors/tv2/tv2-aut029.md",
+      "exit_code": 0,
+      "output": "blocks=1 valid+consistent=1 schema_fail=0 mode_mismatch=0\nschema_validity=1.0000 mode_consistency=1.0000"
+    },
+    {
+      "index": 11,
+      "command": "timeout 120 python3 -I -B upstream/ilang_grammar_validator.py --lint report/vectors/tv3/tv3-document.md --json --strict",
+      "exit_code": 0,
+      "output": "{\n\"files\": [\n{\n\"file\": \"report/vectors/tv3/tv3-document.md\",\n\"mode\": \"raw\",\n\"errors\": 0,\n\"warnings\": 0,\n\"fences_linted\": 0,\n\"fences_skipped\": 0,\n\"tolerated_annotations\": 0,\n\"findings\": []\n}\n],\n\"errors\": 0,\n\"warnings\": 0\n}"
+    },
+    {
+      "index": 12,
+      "command": "timeout 120 python3 -I -B upstream/ilang_grammar_validator.py --lint report/vectors/tv3/tv3-negative-unquoted-comma.md --json --strict",
+      "exit_code": 0,
+      "output": "{\n\"files\": [\n{\n\"file\": \"report/vectors/tv3/tv3-negative-unquoted-comma.md\",\n\"mode\": \"raw\",\n\"errors\": 0,\n\"warnings\": 0,\n\"fences_linted\": 0,\n\"fences_skipped\": 0,\n\"tolerated_annotations\": 0,\n\"findings\": []\n}\n],\n\"errors\": 0,\n\"warnings\": 0\n}"
+    },
+    {
+      "index": 13,
+      "command": "timeout 120 python3 -I -B upstream/ilang_grammar_validator.py --lint report/vectors/tv3/tv3-aux-log-toplevel.md --json --strict",
+      "exit_code": 1,
+      "output": "{\n\"files\": [\n{\n\"file\": \"report/vectors/tv3/tv3-aux-log-toplevel.md\",\n\"mode\": \"raw\",\n\"errors\": 1,\n\"warnings\": 0,\n\"fences_linted\": 0,\n\"fences_skipped\": 0,\n\"tolerated_annotations\": 0,\n\"findings\": [\n{\n\"level\": \"ERROR\",\n\"line\": 3,\n\"code\": \"E300\",\n\"message\": \"operation target `deploy` is not an @ENTITY (v3.0 §2.2; BATC/Π excepted)\"\n}\n]\n}\n],\n\"errors\": 1,\n\"warnings\": 0\n}"
+    }
+  ]
 }
