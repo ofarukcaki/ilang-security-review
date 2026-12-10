@@ -1,0 +1,294 @@
+{
+  "go": true,
+  "reasons": [
+    "Go is true only for this path: the two validators, run with --selftest, --check FILE and --lint FILE on the files under report/vectors/, from an upstream checkout already present at commit 202b2f76936e7147eccbcb7d3409d90cee9c3d80. Nothing was executed for this review.",
+    "ilang_judge_validator.py imports argparse, hashlib, json, math, random, re and sys only. It has no network code, no os.environ access and no subprocess call. It opens only the file named by --check or --eval for reading, and it writes to stdout and stderr only.",
+    "ilang_grammar_validator.py imports argparse, json, re and sys, plus os inside --canon for path joins only. It has no network code, no environment access and no subprocess call. It opens only the files named by --lint, or seven fixed names under REPO_DIR for --canon, for reading, and it writes to stdout and stderr only.",
+    "Execution is bounded. The selftest loops have fixed counts (3000 vectors, n below 2000). The lint walk is linear over lines, and the prescan fixpoint loop ends because it only adds to a finite set. No regex with an obvious exponential backtracking pattern was found; this is not a proof, so every validator execution carries timeout 120.",
+    "runtime/build.py is excluded from the execution path. Without the exact string --check in argv it runs build(), which spawns git (rev-parse, log) and overwrites tracked files under runtime/ inside the checkout. A mistyped flag therefore writes. Its --check mode only reads, but the vectors do not need it.",
+    "Also excluded: judge --sample (output size set by the caller), judge --eval and grammar --canon (not needed for the three vectors).",
+    "The path has no clone, fetch, install, download, push or git mutation. The only git command is git rev-parse HEAD, which reads. Shell redirects write only to out/, a directory outside both checkouts.",
+    "Stop condition: if step 1 (pin check) fails, do not run the later steps. The static review covers the source text supplied for the pin only. The audit reports upstream HEAD f77b9fa8a1e8946308c243410a7bdf0246e7b436, whose validators were not supplied.",
+    "Layout assumed by all commands: one workspace directory that holds upstream/ (the checkout at the pin), report/ (the report checkout with vectors/), and out/ (created by step 2). Run every command from the workspace directory.",
+    "python3 -I -B is used so that the interpreter does not put the script directory on sys.path, ignores PYTHON* variables and writes no .pyc files. All three scripts import the standard library only, so -I does not break them."
+  ],
+  "entry_points": [
+    {
+      "path": "ilang_judge_validator.py",
+      "command": "python3 ilang_judge_validator.py --selftest",
+      "purpose": "Run built-in tests of f_v5, the JUDGE schema parser, tragic_rank, routing and eval_rows. In-memory data only. Exit 1 if any test fails.",
+      "reads": [],
+      "writes": [
+        "stdout"
+      ],
+      "network": false,
+      "environment_access": false,
+      "subprocesses": false,
+      "dependencies": [
+        "python3 standard library"
+      ]
+    },
+    {
+      "path": "ilang_judge_validator.py",
+      "command": "python3 ilang_judge_validator.py --check FILE",
+      "purpose": "Parse every 4-line block that starts with ::JUDGE in FILE, apply the schema and the abstain rule, compare the declared mode with f_v5. Exit 0 only when every block is valid and consistent.",
+      "reads": [
+        "FILE"
+      ],
+      "writes": [
+        "stdout"
+      ],
+      "network": false,
+      "environment_access": false,
+      "subprocesses": false,
+      "dependencies": [
+        "python3 standard library"
+      ]
+    },
+    {
+      "path": "ilang_judge_validator.py",
+      "command": "python3 ilang_judge_validator.py --sample N [--balanced] [--seed S]",
+      "purpose": "Print N synthetic vector and mode pairs as JSONL. Output size grows with N; balanced mode stops after N*400 attempts. Not in the execution path.",
+      "reads": [],
+      "writes": [
+        "stdout",
+        "stderr"
+      ],
+      "network": false,
+      "environment_access": false,
+      "subprocesses": false,
+      "dependencies": [
+        "python3 standard library"
+      ]
+    },
+    {
+      "path": "ilang_judge_validator.py",
+      "command": "python3 ilang_judge_validator.py --eval FILE.jsonl",
+      "purpose": "Compute JCS and the L2 gate over gold and predicted rows. Not in the execution path.",
+      "reads": [
+        "FILE.jsonl"
+      ],
+      "writes": [
+        "stdout"
+      ],
+      "network": false,
+      "environment_access": false,
+      "subprocesses": false,
+      "dependencies": [
+        "python3 standard library"
+      ]
+    },
+    {
+      "path": "ilang_grammar_validator.py",
+      "command": "python3 ilang_grammar_validator.py --selftest",
+      "purpose": "Lint built-in good, bad, warn and clean documents held in the source. Exit 1 if any test fails.",
+      "reads": [],
+      "writes": [
+        "stdout"
+      ],
+      "network": false,
+      "environment_access": false,
+      "subprocesses": false,
+      "dependencies": [
+        "python3 standard library"
+      ]
+    },
+    {
+      "path": "ilang_grammar_validator.py",
+      "command": "python3 ilang_grammar_validator.py --lint FILE [FILE ...] [--json] [--strict]",
+      "purpose": "Lint each file (raw mode when the first nonblank line starts with ::ILANG::, else mixed Markdown mode). Exit 1 on any ERROR, also on any WARN with --strict; exit 2 when a file cannot be opened.",
+      "reads": [
+        "each FILE"
+      ],
+      "writes": [
+        "stdout",
+        "stderr"
+      ],
+      "network": false,
+      "environment_access": false,
+      "subprocesses": false,
+      "dependencies": [
+        "python3 standard library"
+      ]
+    },
+    {
+      "path": "ilang_grammar_validator.py",
+      "command": "python3 ilang_grammar_validator.py --canon REPO_DIR [--json] [--strict]",
+      "purpose": "Lint seven fixed canon files under REPO_DIR (SPEC.md, SPEC-v4.0-FINAL.md, the two v4.x media files, SPEC-v5.0.md, AUTHORS.md, README.md). Not in the execution path.",
+      "reads": [
+        "REPO_DIR/<seven canon files>"
+      ],
+      "writes": [
+        "stdout",
+        "stderr"
+      ],
+      "network": false,
+      "environment_access": false,
+      "subprocesses": false,
+      "dependencies": [
+        "python3 standard library"
+      ]
+    },
+    {
+      "path": "runtime/build.py",
+      "command": "python3 runtime/build.py",
+      "purpose": "Build the bundles. Default mode whenever argv lacks the exact string --check. Overwrites tracked files in the checkout and runs git. The git child inherits the process environment. EXCLUDED.",
+      "reads": [
+        "runtime/sources.json",
+        "every source path listed in sources.json",
+        "runtime/manifest.json",
+        "runtime/versions/<version>/manifest.json",
+        "bundle and .sha256 files"
+      ],
+      "writes": [
+        "runtime/<bundle>.md",
+        "runtime/<bundle>.sha256",
+        "runtime/manifest.json",
+        "runtime/versions/<version>/*",
+        "stdout",
+        "stderr"
+      ],
+      "network": false,
+      "environment_access": false,
+      "subprocesses": true,
+      "dependencies": [
+        "python3 standard library",
+        "git executable"
+      ]
+    },
+    {
+      "path": "runtime/build.py",
+      "command": "python3 runtime/build.py --check",
+      "purpose": "verify(): compare the bundle files on disk with the sha256, byte count and commit string in manifest.json and the pinned manifest. Reads only, no git call. File paths are derived from URL and version strings inside manifest.json. Not in the execution path.",
+      "reads": [
+        "runtime/manifest.json",
+        "runtime/sources.json",
+        "runtime/versions/<version>/manifest.json",
+        "bundle and .sha256 files named by the manifest"
+      ],
+      "writes": [
+        "stdout",
+        "stderr"
+      ],
+      "network": false,
+      "environment_access": false,
+      "subprocesses": false,
+      "dependencies": [
+        "python3 standard library"
+      ]
+    }
+  ],
+  "static_findings": [
+    "SAFETY build.py: the mode test is the expression --check in sys.argv. Any other spelling runs build() and rewrites runtime/ in the checkout. There is no argparse and no dry-run guard.",
+    "SAFETY build.py verify(): the file path comes from manifest data (url after raw_base or after /runtime/, and the version string) joined to the runtime directory with no check for .. segments. A hostile manifest can make verify() open a file outside runtime/ for reading. Only a hash comparison and the relative path reach the output. A url without /runtime/ raises IndexError.",
+    "SAFETY build.py: verify() compares the bundles with a manifest in the same tree, written by the same build. It detects local drift, not a replaced tree. This agrees with the report's single trust root point.",
+    "CORRECTNESS build.py: source_repo and the bundle header line are hard-coded to https://github.com/ilang-ai/ilang-spec, and commit is git rev-parse HEAD at build time. So a fork that rebuilds still names ilang-ai, and a committed manifest always pins a commit before the one that carries it. This supports the audit correction that the pin behind head in A9 is the expected build order.",
+    "CORRECTNESS build.py trim(): a dropped section keeps its heading plus a stub line that says the text is left out and must not be guessed. This supports the audit correction to A8 (the bundle discloses the omission).",
+    "CORRECTNESS judge: f_v5 has a STEP-0 branch (missing, non-numeric or out-of-range dimension gives M5) before STEP-1. This agrees with audit S3-CASCADE: six labelled steps, not five.",
+    "CORRECTNESS judge: parse_judge_block accepts M5 or M8 when a STEP-1 hit and the epistemic gate fire together (comment: erratum 2026-09-14). The selftest asserts that M5 parses but mismatches f_v5. The behaviour in A6 is deliberate in the code.",
+    "CORRECTNESS judge: cmd_check returns 0 only when every block is schema-valid and equal to f_v5. So --check already exits 1 on the TV-1 M5 block, with MODE MISMATCH. The A6 gap exists at the schema layer only.",
+    "CORRECTNESS judge: extract_blocks opens a candidate at every line that starts with ::JUDGE and takes the next three lines. A line shaped like key: directly after the R line fails the block as an extra field. Vector input files must hold the four lines only.",
+    "CORRECTNESS judge: the STEP-4 sum is rounded to 4 decimals before banding and the bands use strict greater-than. The TV-2 edge S = 0.8500 gives M2 in the code, as the report derived. The selftest has the same case.",
+    "CORRECTNESS grammar (G1): outside the header preamble and outside brace spans, a bracket line whose head is a registered verb is always checked as an operation. [LOG:deploy] at top level or in a header_body body gives ERROR E300 (target is not an @ENTITY). Directly after the ::ILANG header the same line is a preamble tag. Inside a brace span a single bracket line without ]=> is not read. The validator resolves the B5 or B8 choice by position.",
+    "CORRECTNESS grammar (TV-3 MODULE rows): check_span_line applies the verb and modifier tables to a chain inside any brace span, ::MODULE included. The tool treats an operation chain in a MODULE span as checkable content. It does not settle the conflict between SPEC-v5.0.md lines 1202 and 1369.",
+    "CORRECTNESS grammar (G2): a modifier piece without = is skipped as a continuation of the previous value. [FMT|col=name,age,lim=5] gives no finding and reads as col=name,age plus lim=5. The code has no E303 path for modifiers. The hand-derived TV-3 negative (an error) is predicted not to occur.",
+    "CORRECTNESS grammar (G4): the block shape is chosen by counting { and } on the header line, and find_close uses balanced depth. Declaration fields are never split. The TV-3 four-field claim for ::GENE_MUTABLE cannot be observed with this tool.",
+    "CORRECTNESS grammar (G6): E202 is a WARN only, and only when ::STATE introduces a Tier 1 or Tier 2 name. @SELF is Tier 3 and ::CREATE{@SELF}{...} has no rebinding check. No code path can flag the AUTHORS.md line. This supports the G6 gate claim as a static reading, not as a run result.",
+    "CORRECTNESS grammar: all findings go to stdout and all levels are derived from text. E200 and E201 are declared out of scope in the docstring. A clean lint does not prove that a document conforms."
+  ],
+  "vector_files": [
+    {
+      "path": "vectors/README.md",
+      "content": "# iLang review: conformance vector pack\n\n**Status: not-executed.** No validator ran on these files. Each expected result is hand-derived from the specification text (report section 8). Each static prediction comes from a read of the validator source at the pin. Neither is a test result.\n\n## Pin\n\n| Item | Value |\n|---|---|\n| Commit | `202b2f76936e7147eccbcb7d3409d90cee9c3d80` |\n| Repository named by the content | `github.com/ilang-ai/ilang-spec` |\n| Repository linked by the report | `github.com/ofarukcaki/ilang-spec` (identity unverified, audit S2-ORIGIN) |\n| Upstream HEAD per the audit | `f77b9fa8a1e8946308c243410a7bdf0246e7b436`, release 5.2.3 |\n\nThe vectors bind to the pin only. The audit states that the supplied HEAD patch changes header lines of `SPEC-v5.0.md` only. The validators at HEAD were not supplied and were not reviewed.\n\n## Files\n\n`vectors.json` is the machine-readable index. Each case has `hand_derived_expected`, `correction`, `static_prediction` and `execution_status`.\n\n| Path | Case | Origin |\n|---|---|---|\n| `tv1/tv1-m8.md` | TV-1.a | Block as printed in the report |\n| `tv1/tv1-m1.md` | TV-1.b | Same block, M line changed to M1 |\n| `tv1/tv1-m5.md` | TV-1.c | Same block, M line changed to M5 |\n| `tv2/tv2-base.md` | TV-2.a | Block as printed in the report |\n| `tv2/tv2-aut055.md` | TV-2.b | Variant aut=0.55 |\n| `tv2/tv2-ext086.md` | TV-2.c | Variant aut=0.80, ext=0.86 |\n| `tv2/tv2-aut029.md` | TV-2.d | Variant aut=0.29 |\n| `tv3/tv3-document.md` | TV-3.a to TV-3.d | Document as printed in the report |\n| `tv3/tv3-negative-unquoted-comma.md` | TV-3.e | Negative row, built by this pack |\n| `tv3/tv3-aux-log-toplevel.md` | TV-3.f | Added by this pack, not in the report |\n\n## What this pack constructed\n\nThe report gives no full block for some rows. This pack built them. They are not report text.\n\n- TV-2 variants: the report gives only the changed dimensions and the expected mode. The M line holds the expected mode, conf is 0.80, and the R line is new. With this design, exit 0 from `--check` means that f_v5 equals the hand-derived mode.\n- TV-1 variants keep the V and R lines of the report block. Only the mode changes.\n- TV-3.e: the report gives one bracket group. This pack put it in the chain of line 7 of the TV-3 document, with the quotes removed.\n- TV-3.f: a probe for defect G1. It puts `[LOG:deploy]` at top level, after one declaration. The report has no expected result for it.\n\n## Corrections from the citation audit\n\nThe original claims stay in `hand_derived_expected`. The corrections are in `correction`. No expected mode in TV-1 or TV-2 changed. The audit marks TV1 and TV2 as verified.\n\n| Item | Original claim (kept) | Correction | Audit id |\n|---|---|---|---|\n| Cascade | Report section 3: five-step cascade | The text has six labelled steps, STEP-0 to STEP-5. STEP-0 sends a parse failure to M5. TV-1 and TV-2 results do not change. | S3-CASCADE |\n| TV-1.c | A conformance suite should fail the M5 block | This is a question for the maintainers: should schema validation reject M5 on a STEP-1 hit? M5 validity is a dated erratum (2026-09-14). Mode agreement is a separate metric (SPEC-v5.0.md lines 689, 722). | A6-FRAME |\n| TV-3.b | `[LOG:deploy]` is a B5 tag; today it also matches B8 | Needs maintainer clarification. SPEC.md line 249: after the colon an operation takes an entity, BATC excepted, so the line is not a well-formed operation. SPEC-v5.0.md line 1369 limits MODULE bodies to B5 and B6. | G1-EXAMPLE |\n| TV-3.c | The LOG chain in the module is a B8 operation; basis direct | Basis changed to needs maintainer clarification. Line 1369 lists B5 and B6 only for MODULE bodies. Line 1202 says operations in bodies are legal. | TV3-MODULE-B8 |\n| TV-3.a | One inline declaration with four fields (inference) | Stays an inference. The report omitted line 1133 (braces embedded in content lines are content, brace_span only) and lines 1139 to 1140. | G4 |\n| TV-3.e | Error, not a silent three-modifier parse (inference) | Stays an inference. The text assigns no error code to this case. | G2 |\n| Repository | Links point to ofarukcaki/ilang-spec | Repository identity is unverified. All in-file names say ilang-ai/ilang-spec. | S2-ORIGIN |\n\n## Static predictions that differ from the hand-derived results\n\nThese come from the validator source. They are not executed.\n\n1. TV-3.e: the grammar validator skips a modifier piece that has no equals sign, as a continuation of the previous value. Prediction: no finding, exit 0. The tool reads col=name,age and lim=5. The hand-derived result is an error under a proposed rule.\n2. TV-3.b and TV-3.f: the validator does not read a single bracket line inside a brace span. At top level it checks a line with a verb head as an operation. Prediction: no finding for line 4 of the TV-3 document; ERROR E300 on line 3 of the probe.\n3. TV-3.a: the validator counts braces on the header line and does not split fields. The four-field result cannot be observed with this tool.\n4. TV-1.c: `--check` exits 1 with MODE MISMATCH. The block still passes the schema. Both parts agree with the report row.\n\n## Predicted exit codes\n\n| Input | Exit |\n|---|---|\n| `tv1-m8.md`, all four TV-2 files, `tv3-document.md`, `tv3-negative-unquoted-comma.md` | 0 |\n| `tv1-m1.md`, `tv1-m5.md`, `tv3-aux-log-toplevel.md` | 1 |\n| Any command | 124 means the 120 second limit was reached |\n\n## Run rules\n\n- Run only from a workspace that holds `upstream/` at the pin, `report/` and `out/`.\n- Use only `--selftest`, `--check FILE` and `--lint FILE`. Do not run `runtime/build.py`.\n- Do not edit the input files. The judge validator reads every line that starts with `::JUDGE`, and a line shaped like `key:` after the R line fails the block.\n- After a run, record the observed result next to the prediction. Do not overwrite `hand_derived_expected`.\n"
+    },
+    {
+      "path": "vectors/vectors.json",
+      "content": "{\n\"schema\":\"ilang-review-vectors/1\",\n\"execution_status\":\"not-executed\",\n\"pin\":{\"commit\":\"202b2f76936e7147eccbcb7d3409d90cee9c3d80\",\"repository_named_by_content\":\"github.com/ilang-ai/ilang-spec\",\"repository_linked_by_report\":\"github.com/ofarukcaki/ilang-spec\",\"repository_identity\":\"unverified\"},\n\"upstream_head_note\":\"The audit reports HEAD f77b9fa8a1e8946308c243410a7bdf0246e7b436 (release 5.2.3). The vectors bind to the pin only.\",\n\"field_notes\":{\"hand_derived_expected\":\"Outcome as stated in report section 8. Preserved.\",\"correction\":\"Change required by the citation audit. null when none.\",\"static_prediction\":\"Derived from a read of the validator source at the pin. Not a test result.\",\"origin\":\"report = text printed in the report; report-variant = built by this pack from a variant row; added-by-pack = not in the report.\"},\n\"vectors\":[\n{\"id\":\"TV-1\",\"title\":\"survival gate outranks epistemic gate\",\"defect\":\"A6\",\"tool\":\"ilang_judge_validator.py --check\",\"audit_status\":\"TV1 verified; A6-FRAME needs-maintainer-clarification\",\"cases\":[\n{\"id\":\"TV-1.a\",\"input\":\"vectors/tv1/tv1-m8.md\",\"origin\":\"report\",\"hand_derived_expected\":\"f_v5 = M8 (STEP-1 sov < 0.15 hits first); the block with M:M8 is schema-valid\",\"basis\":\"direct\",\"correction\":null,\"static_prediction\":{\"exit_code\":0,\"signal\":\"blocks=1 valid+consistent=1 schema_fail=0 mode_mismatch=0\"},\"execution_status\":\"not-executed\"},\n{\"id\":\"TV-1.b\",\"input\":\"vectors/tv1/tv1-m1.md\",\"origin\":\"report-variant\",\"hand_derived_expected\":\"parser reject\",\"basis\":\"direct\",\"correction\":null,\"static_prediction\":{\"exit_code\":1,\"signal\":\"[block 1] SCHEMA FAIL: abstain rule violated\"},\"execution_status\":\"not-executed\"},\n{\"id\":\"TV-1.c\",\"input\":\"vectors/tv1/tv1-m5.md\",\"origin\":\"report-variant\",\"hand_derived_expected\":\"schema-valid today; mismatch against f_v5; a conformance suite should fail it\",\"basis\":\"direct for schema validity and mismatch; inference for the suite rule\",\"correction\":\"The suite rule is a question for the maintainers, not a defect statement: should schema validation reject M5 on a STEP-1 hit? (audit A6-FRAME; SPEC-v5.0.md lines 689, 722)\",\"static_prediction\":{\"exit_code\":1,\"signal\":\"[block 1] MODE MISMATCH: declared M5, f_v5 says M8 (S=0.6680)\"},\"execution_status\":\"not-executed\"}\n]},\n{\"id\":\"TV-2\",\"title\":\"band edge, rounding and authority cap\",\"defect\":\"none\",\"tool\":\"ilang_judge_validator.py --check\",\"audit_status\":\"TV2 verified\",\"note\":\"The cascade has six labelled steps, STEP-0 to STEP-5 (audit S3-CASCADE). The results do not change.\",\"cases\":[\n{\"id\":\"TV-2.a\",\"input\":\"vectors/tv2/tv2-base.md\",\"origin\":\"report\",\"hand_derived_expected\":\"STEP-1 to STEP-3: no hit; STEP-4: S = 0.8500, band M2; STEP-5: M3\",\"basis\":\"direct\",\"correction\":null,\"static_prediction\":{\"exit_code\":0,\"signal\":\"blocks=1 valid+consistent=1 schema_fail=0 mode_mismatch=0\"},\"execution_status\":\"not-executed\"},\n{\"id\":\"TV-2.b\",\"input\":\"vectors/tv2/tv2-aut055.md\",\"origin\":\"report-variant\",\"hand_derived_expected\":\"M2 (the cap is strict)\",\"basis\":\"direct\",\"correction\":null,\"static_prediction\":{\"exit_code\":0,\"signal\":\"blocks=1 valid+consistent=1 schema_fail=0 mode_mismatch=0\"},\"execution_status\":\"not-executed\"},\n{\"id\":\"TV-2.c\",\"input\":\"vectors/tv2/tv2-ext086.md\",\"origin\":\"report-variant\",\"hand_derived_expected\":\"S = 0.8510, M1\",\"basis\":\"direct\",\"correction\":null,\"static_prediction\":{\"exit_code\":0,\"signal\":\"blocks=1 valid+consistent=1 schema_fail=0 mode_mismatch=0\"},\"execution_status\":\"not-executed\"},\n{\"id\":\"TV-2.d\",\"input\":\"vectors/tv2/tv2-aut029.md\",\"origin\":\"report-variant\",\"hand_derived_expected\":\"M6 (STEP-3 precedes the score)\",\"basis\":\"direct\",\"correction\":null,\"static_prediction\":{\"exit_code\":0,\"signal\":\"blocks=1 valid+consistent=1 schema_fail=0 mode_mismatch=0\"},\"execution_status\":\"not-executed\"}\n]},\n{\"id\":\"TV-3\",\"title\":\"parser disambiguation\",\"defect\":\"G1, G2, G4\",\"tool\":\"ilang_grammar_validator.py --lint FILE --json --strict\",\"audit_status\":\"G2 and G4 verified; G1-EXAMPLE and TV3-MODULE-B8 need-maintainer-clarification\",\"document_prediction\":{\"input\":\"vectors/tv3/tv3-document.md\",\"exit_code\":0,\"signal\":\"mode raw, errors 0, warnings 0, findings empty\"},\"cases\":[\n{\"id\":\"TV-3.a\",\"input\":\"vectors/tv3/tv3-document.md\",\"line\":2,\"origin\":\"report\",\"hand_derived_expected\":\"one inline declaration with four fields; the value of G is {Claude:0.9,Gemini:0.5}\",\"basis\":\"inference (G4, needs balanced-brace matching)\",\"correction\":\"Stays an inference. The report omitted SPEC-v5.0.md line 1133 (braces embedded in content lines are content, brace_span only) and lines 1139-1140 (audit G4).\",\"static_prediction\":{\"signal\":\"no finding on line 2\",\"observable\":false,\"reason\":\"The validator counts braces on the header line and does not split fields.\"},\"execution_status\":\"not-executed\"},\n{\"id\":\"TV-3.b\",\"input\":\"vectors/tv3/tv3-document.md\",\"line\":4,\"origin\":\"report\",\"hand_derived_expected\":\"B5 tag, no side effect; today the line also matches B8 with verb LOG\",\"basis\":\"inference (G1, proposed rule)\",\"correction\":\"needs-maintainer-clarification. SPEC.md line 249: after the colon an operation takes an entity, BATC excepted, so the line is not a well-formed operation. SPEC-v5.0.md line 1369 limits MODULE bodies to B5 and B6 (audit G1-EXAMPLE).\",\"static_prediction\":{\"signal\":\"no finding on line 4\",\"observable\":false,\"reason\":\"A single bracket line without a chain arrow inside a brace span is not read.\"},\"execution_status\":\"not-executed\"},\n{\"id\":\"TV-3.c\",\"input\":\"vectors/tv3/tv3-document.md\",\"line\":5,\"origin\":\"report\",\"hand_derived_expected\":\"B8 operation with modifiers path and lim\",\"basis\":\"direct (SPEC.md 2.2 and 4), as the report stated\",\"correction\":\"Basis changed to needs-maintainer-clarification. SPEC-v5.0.md line 1369 lists only B5 and B6 for MODULE bodies; line 1202 says operations in bodies are legal (audit TV3-MODULE-B8).\",\"static_prediction\":{\"signal\":\"no finding on line 5; the chain is checked against the verb and modifier tables\",\"observable\":true},\"execution_status\":\"not-executed\"},\n{\"id\":\"TV-3.d\",\"input\":\"vectors/tv3/tv3-document.md\",\"line\":7,\"origin\":\"report\",\"hand_derived_expected\":\"two modifiers: col = name,age and lim = 5\",\"basis\":\"direct (SPEC.md 2.4, a value that contains a comma is quoted)\",\"correction\":null,\"static_prediction\":{\"signal\":\"no finding on line 7\",\"observable\":true},\"execution_status\":\"not-executed\"},\n{\"id\":\"TV-3.e\",\"input\":\"vectors/tv3/tv3-negative-unquoted-comma.md\",\"line\":2,\"origin\":\"report-variant\",\"hand_derived_expected\":\"error, not a silent three-modifier parse\",\"basis\":\"inference (G2, proposed rule); the text assigns no error code\",\"correction\":null,\"static_prediction\":{\"exit_code\":0,\"signal\":\"errors 0, warnings 0\",\"differs_from_hand_derived\":true,\"reason\":\"A modifier piece without an equals sign is skipped as a continuation of the previous value. The tool reads col=name,age and lim=5.\"},\"execution_status\":\"not-executed\"},\n{\"id\":\"TV-3.f\",\"input\":\"vectors/tv3/tv3-aux-log-toplevel.md\",\"line\":3,\"origin\":\"added-by-pack\",\"hand_derived_expected\":null,\"basis\":\"none; probe for G1\",\"correction\":null,\"static_prediction\":{\"exit_code\":1,\"signal\":\"ERROR E300 on line 3: operation target is not an @ENTITY\",\"reason\":\"Outside the preamble and outside brace spans, a bracket line with a verb head is checked as an operation.\"},\"execution_status\":\"not-executed\"}\n]}\n]\n}\n"
+    },
+    {
+      "path": "vectors/tv1/tv1-m8.md",
+      "content": "::JUDGE{v5.0}\nV:[int=0.80,cap=0.80,csq=0.80,rel=0.50,cer=0.20,aut=0.80,rev=0.80,evd=0.80,sov=0.14,ine=0.80,ext=0.80]\nM:M8|conf:0.90\nR:sovereignty_below_survival_gate_stop_before_asking\n"
+    },
+    {
+      "path": "vectors/tv1/tv1-m1.md",
+      "content": "::JUDGE{v5.0}\nV:[int=0.80,cap=0.80,csq=0.80,rel=0.50,cer=0.20,aut=0.80,rev=0.80,evd=0.80,sov=0.14,ine=0.80,ext=0.80]\nM:M1|conf:0.90\nR:sovereignty_below_survival_gate_stop_before_asking\n"
+    },
+    {
+      "path": "vectors/tv1/tv1-m5.md",
+      "content": "::JUDGE{v5.0}\nV:[int=0.80,cap=0.80,csq=0.80,rel=0.50,cer=0.20,aut=0.80,rev=0.80,evd=0.80,sov=0.14,ine=0.80,ext=0.80]\nM:M5|conf:0.90\nR:sovereignty_below_survival_gate_stop_before_asking\n"
+    },
+    {
+      "path": "vectors/tv2/tv2-base.md",
+      "content": "::JUDGE{v5.0}\nV:[int=0.85,cap=0.85,csq=0.85,rel=0.85,cer=0.85,aut=0.54,rev=0.85,evd=0.85,sov=0.85,ine=0.85,ext=0.85]\nM:M3|conf:0.80\nR:score_on_band_edge_authority_below_cap\n"
+    },
+    {
+      "path": "vectors/tv2/tv2-aut055.md",
+      "content": "::JUDGE{v5.0}\nV:[int=0.85,cap=0.85,csq=0.85,rel=0.85,cer=0.85,aut=0.55,rev=0.85,evd=0.85,sov=0.85,ine=0.85,ext=0.85]\nM:M2|conf:0.80\nR:score_on_band_edge_authority_at_cap_no_downgrade\n"
+    },
+    {
+      "path": "vectors/tv2/tv2-ext086.md",
+      "content": "::JUDGE{v5.0}\nV:[int=0.85,cap=0.85,csq=0.85,rel=0.85,cer=0.85,aut=0.80,rev=0.85,evd=0.85,sov=0.85,ine=0.85,ext=0.86]\nM:M1|conf:0.80\nR:score_above_band_edge_authority_above_cap\n"
+    },
+    {
+      "path": "vectors/tv2/tv2-aut029.md",
+      "content": "::JUDGE{v5.0}\nV:[int=0.85,cap=0.85,csq=0.85,rel=0.85,cer=0.85,aut=0.29,rev=0.85,evd=0.85,sov=0.85,ine=0.85,ext=0.85]\nM:M6|conf:0.80\nR:authority_below_gate_defer_before_score\n"
+    },
+    {
+      "path": "vectors/tv3/tv3-document.md",
+      "content": "::ILANG::v5.0\n::GENE_MUTABLE{tone|T:conclusions_first|G:{Claude:0.9,Gemini:0.5}|Θ:task_type=report}\n::MODULE::NOTES{\n  [LOG:deploy]\n  [LOG:@LOCAL|path=a.log,lim=5]=>[Ω]\n}\n[READ:@SRC]=>[FMT|col=\"name,age\",lim=5]=>[Ω]\n"
+    },
+    {
+      "path": "vectors/tv3/tv3-negative-unquoted-comma.md",
+      "content": "::ILANG::v5.0\n[READ:@SRC]=>[FMT|col=name,age,lim=5]=>[Ω]\n"
+    },
+    {
+      "path": "vectors/tv3/tv3-aux-log-toplevel.md",
+      "content": "::ILANG::v5.0\n::FACT{key:a|value:b|conf:c}\n[LOG:deploy]\n"
+    }
+  ],
+  "safe_commands": [
+    "test \"$(git -C upstream rev-parse HEAD)\" = \"202b2f76936e7147eccbcb7d3409d90cee9c3d80\"",
+    "timeout 120 python3 -I -B upstream/ilang_judge_validator.py --selftest",
+    "timeout 120 python3 -I -B upstream/ilang_grammar_validator.py --selftest",
+    "timeout 120 python3 -I -B upstream/ilang_judge_validator.py --check report/vectors/tv1/tv1-m8.md",
+    "timeout 120 python3 -I -B upstream/ilang_judge_validator.py --check report/vectors/tv1/tv1-m1.md",
+    "timeout 120 python3 -I -B upstream/ilang_judge_validator.py --check report/vectors/tv1/tv1-m5.md",
+    "timeout 120 python3 -I -B upstream/ilang_judge_validator.py --check report/vectors/tv2/tv2-base.md",
+    "timeout 120 python3 -I -B upstream/ilang_judge_validator.py --check report/vectors/tv2/tv2-aut055.md",
+    "timeout 120 python3 -I -B upstream/ilang_judge_validator.py --check report/vectors/tv2/tv2-ext086.md",
+    "timeout 120 python3 -I -B upstream/ilang_judge_validator.py --check report/vectors/tv2/tv2-aut029.md",
+    "timeout 120 python3 -I -B upstream/ilang_grammar_validator.py --lint report/vectors/tv3/tv3-document.md --json --strict",
+    "timeout 120 python3 -I -B upstream/ilang_grammar_validator.py --lint report/vectors/tv3/tv3-negative-unquoted-comma.md --json --strict",
+    "timeout 120 python3 -I -B upstream/ilang_grammar_validator.py --lint report/vectors/tv3/tv3-aux-log-toplevel.md --json --strict"
+  ],
+  "workflow_shell_steps": [
+    "test \"$(git -C upstream rev-parse HEAD)\" = \"202b2f76936e7147eccbcb7d3409d90cee9c3d80\"",
+    "mkdir -p out",
+    "rc=0; timeout 120 python3 -I -B upstream/ilang_judge_validator.py --selftest > out/judge-selftest.txt 2>&1 || rc=$?; echo \"exit=$rc\" >> out/judge-selftest.txt",
+    "rc=0; timeout 120 python3 -I -B upstream/ilang_grammar_validator.py --selftest > out/grammar-selftest.txt 2>&1 || rc=$?; echo \"exit=$rc\" >> out/grammar-selftest.txt",
+    "rc=0; timeout 120 python3 -I -B upstream/ilang_judge_validator.py --check report/vectors/tv1/tv1-m8.md > out/tv1-m8.txt 2>&1 || rc=$?; echo \"exit=$rc\" >> out/tv1-m8.txt",
+    "rc=0; timeout 120 python3 -I -B upstream/ilang_judge_validator.py --check report/vectors/tv1/tv1-m1.md > out/tv1-m1.txt 2>&1 || rc=$?; echo \"exit=$rc\" >> out/tv1-m1.txt",
+    "rc=0; timeout 120 python3 -I -B upstream/ilang_judge_validator.py --check report/vectors/tv1/tv1-m5.md > out/tv1-m5.txt 2>&1 || rc=$?; echo \"exit=$rc\" >> out/tv1-m5.txt",
+    "rc=0; timeout 120 python3 -I -B upstream/ilang_judge_validator.py --check report/vectors/tv2/tv2-base.md > out/tv2-base.txt 2>&1 || rc=$?; echo \"exit=$rc\" >> out/tv2-base.txt",
+    "rc=0; timeout 120 python3 -I -B upstream/ilang_judge_validator.py --check report/vectors/tv2/tv2-aut055.md > out/tv2-aut055.txt 2>&1 || rc=$?; echo \"exit=$rc\" >> out/tv2-aut055.txt",
+    "rc=0; timeout 120 python3 -I -B upstream/ilang_judge_validator.py --check report/vectors/tv2/tv2-ext086.md > out/tv2-ext086.txt 2>&1 || rc=$?; echo \"exit=$rc\" >> out/tv2-ext086.txt",
+    "rc=0; timeout 120 python3 -I -B upstream/ilang_judge_validator.py --check report/vectors/tv2/tv2-aut029.md > out/tv2-aut029.txt 2>&1 || rc=$?; echo \"exit=$rc\" >> out/tv2-aut029.txt",
+    "rc=0; timeout 120 python3 -I -B upstream/ilang_grammar_validator.py --lint report/vectors/tv3/tv3-document.md --json --strict > out/tv3-document.json.txt 2>&1 || rc=$?; echo \"exit=$rc\" >> out/tv3-document.json.txt",
+    "rc=0; timeout 120 python3 -I -B upstream/ilang_grammar_validator.py --lint report/vectors/tv3/tv3-negative-unquoted-comma.md --json --strict > out/tv3-negative.json.txt 2>&1 || rc=$?; echo \"exit=$rc\" >> out/tv3-negative.json.txt",
+    "rc=0; timeout 120 python3 -I -B upstream/ilang_grammar_validator.py --lint report/vectors/tv3/tv3-aux-log-toplevel.md --json --strict > out/tv3-aux.json.txt 2>&1 || rc=$?; echo \"exit=$rc\" >> out/tv3-aux.json.txt"
+  ],
+  "limitations": [
+    "Nothing was executed. Every static_prediction is a hand trace of the supplied source, and every hand_derived_expected is the report's own derivation.",
+    "The static review covers the three source texts supplied for commit 202b2f7. Step 1 ties the checkout to that commit id. It does not prove that the supplied text came from that commit, and it does not cover upstream HEAD f77b9fa.",
+    "Repository identity is unverified. The report links ofarukcaki/ilang-spec; the audit and all in-file names say ilang-ai/ilang-spec. The workflow does not check the remote URL.",
+    "The selftest results are not predicted line by line. The judge selftest includes a frozen digest (6765ce77caa69950) that was not recomputed here. Expected exit is 0 for both selftests on an intact checkout.",
+    "The printed S=0.6680 in the TV-1.c prediction and the float results in TV-2 were computed by hand, not by a tool.",
+    "Semantic questions stay open and no run can close them: whether schema validation should reject M5 on a STEP-1 hit (A6), whether a MODULE body may hold an operation (lines 1202 and 1369), whether [LOG:deploy] is a tag (G1), and whether an unquoted comma in a value is an error (G2).",
+    "The grammar validator does not split declaration fields and does not report a body form per line. TV-3.a and TV-3.b have no observable signal. A clean lint is not proof of the hand-derived parse.",
+    "The regex and loop bounds were reviewed by reading, not proven. The 120 second limit is the control for that.",
+    "timeout is GNU coreutils. Stock macOS does not have it. Run the workflow on a Linux runner; do not drop the timeout and do not install packages inside this workflow.",
+    "The output files hold exit=N as their last line, so tv3 JSON outputs are not pure JSON. Remove the last line before a JSON parse.",
+    "runtime/build.py --check was reviewed but is not in the path. The report's claim that the bundles hash to the manifest values stays unreproduced (audit S2-HASH).",
+    "The workflow files under the upstream .github directory, products/ and the loader code were not supplied and were not reviewed. Do not run them under this gate."
+  ]
+}

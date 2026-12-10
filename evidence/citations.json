@@ -1,0 +1,833 @@
+{
+  "citations": [
+    {
+      "claim_id": "S2-GIT",
+      "report_section": "1-2 head commit, intermediate commit, diff scope",
+      "claim": "Head 202b2f7 dated 2026-12-10 13:23:58 -0500 with message 'release: 5.2.2 (...)'; ac97ab7 sits between pin and head; pin is two commits behind; only .zenodo.json, CITATION.cff and runtime/ differ; 251 commits from 2026-03-03",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "git metadata (not supplied)",
+      "line_range": "n/a",
+      "supporting_quote": "",
+      "status": "unsupported",
+      "notes": "No git log or diff in stdin. manifest.json 11 updated_at 2026-12-10T13:22:56-05:00 fits the timing but proves none of it."
+    },
+    {
+      "claim_id": "S2-PIN",
+      "report_section": "1-2, A9 manifest pin",
+      "claim": "manifest source_commit and commit, and the bundle header, pin c11cd2f8...",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "runtime/manifest.json; runtime/ilang-latest.md",
+      "line_range": "9-10; 6",
+      "supporting_quote": "c11cd2f8ad9cf143b2d7c016c36b895051f3c4c7",
+      "status": "outdated",
+      "notes": "True at pin. HEAD manifest and bundle header pin ef579560efbc9f70af2ad0981bcecbd3f1d6bf26."
+    },
+    {
+      "claim_id": "S2-REPO-NAMES",
+      "report_section": "2 repository the content names",
+      "claim": "Content names github.com/ilang-ai/ilang-spec in four places",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "runtime/manifest.json; SPEC-v5.0.md; CITATION.cff; AUTHORS.md",
+      "line_range": "8; 12; 26; 114",
+      "supporting_quote": "github.com/ilang-ai/ilang-spec",
+      "status": "verified",
+      "notes": "All four present. HEAD patches leave these lines unchanged."
+    },
+    {
+      "claim_id": "S2-ORIGIN",
+      "report_section": "2 repository reviewed; fork inference",
+      "claim": "Reviewed copy is ofarukcaki/ilang-spec, a fork or mirror; most human commits carry adsorgcn or 静水流深",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "git metadata (not supplied)",
+      "line_range": "n/a",
+      "supporting_quote": "",
+      "status": "unsupported",
+      "notes": "Clone origin and commit authors are not in stdin. AUTHORS.md 18, 20 only tie the handle and github adsorgcn to the founder."
+    },
+    {
+      "claim_id": "S2-RTVER",
+      "report_section": "2 runtime version",
+      "claim": "Runtime version 2026.12.10-820257a8e837 is date plus first 12 hex of the core bundle hash",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "runtime/manifest.json",
+      "line_range": "5, 15",
+      "supporting_quote": "2026.12.10-820257a8e837",
+      "status": "outdated",
+      "notes": "Core sha256 at line 15 starts 820257a8e837, so derivation holds. HEAD version is 2026.12.10-9c50c8f0f9c2, same pattern."
+    },
+    {
+      "claim_id": "S2-RELEASE-DATE",
+      "report_section": "2 release and date; A4 date",
+      "claim": "Release is 5.2.2; dated 2026-12-10 in README and CITATION.cff but 2026-12-09 in the SPEC-v5.0.md header",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "SPEC-v5.0.md; README.md; CITATION.cff",
+      "line_range": "4-5; 118; 29-30",
+      "supporting_quote": "[DATE:2026-12-09]",
+      "status": "outdated",
+      "notes": "True at pin. HEAD: [VERSION:5.2.3][DATE:2026-12-10], CITATION 5.2.3, README row 5.2.2 'Superseded by 5.2.3'. Date mismatch is gone."
+    },
+    {
+      "claim_id": "S2-LABEL",
+      "report_section": "2 and 7 label drift; A4",
+      "claim": "sources.json and bundle header label the judgment layer 'v5.0, released as 5.0.0'",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "runtime/sources.json; runtime/ilang-latest.md",
+      "line_range": "21, 63; 10",
+      "supporting_quote": "(v5.0, released as 5.0.0)",
+      "status": "verified",
+      "notes": "README 47 and SPEC.md 17 use the same phrase as release history, with 'revised since' in README. HEAD bundle header keeps the label."
+    },
+    {
+      "claim_id": "S2-HASH",
+      "report_section": "2 and 7 bundle hashes",
+      "claim": "The three local bundle files hash to the three manifest sha256 values; no tampering observed",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "runtime/manifest.json",
+      "line_range": "15, 25, 35",
+      "supporting_quote": "820257a8e8370ad5193c25f23e749f851dfd323ff141aeae6dcb19dbb163b787",
+      "status": "unsupported",
+      "notes": "Manifest holds the values only. The hash match is a computed result and cannot be reproduced from stdin. HEAD: all three sha256 values differ."
+    },
+    {
+      "claim_id": "S2-NOSPECVER",
+      "report_section": "2 inference; A9",
+      "claim": "The manifest carries no specification version",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "runtime/manifest.json",
+      "line_range": "1-44",
+      "supporting_quote": "",
+      "status": "verified",
+      "notes": "Absence checked on all 44 lines. HEAD patch adds no such field."
+    },
+    {
+      "claim_id": "S2-MAP",
+      "report_section": "2 inference",
+      "claim": "A consumer cannot map a bundle to release 5.2.2 without the git history",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "runtime/ilang-latest.md",
+      "line_range": "460",
+      "supporting_quote": "[VERSION:5.2.2]",
+      "status": "unsupported",
+      "notes": "The core bundle body carries the version line. Only the section 7 wording 'from the manifest alone' holds."
+    },
+    {
+      "claim_id": "S3-BASICS",
+      "report_section": "3 architecture table and parser quote",
+      "claim": "No compiler, runtime or type checker; 88 verbs, 13 aliases, 29 modifiers, G001-G012, codes E200-E502",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "SPEC.md",
+      "line_range": "31, 108, 255-261, 265, 380-397, 551-565",
+      "supporting_quote": "Its parser is the LLM itself.",
+      "status": "verified",
+      "notes": "Line 382 calls the twelve genes 'reference behaviors'; only the heading says Immutable. v4.x rows rest on README 75-88, 116-117."
+    },
+    {
+      "claim_id": "S3-CASCADE",
+      "report_section": "3 judgment layer",
+      "claim": "f_v5 is a five-step cascade",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "SPEC-v5.0.md",
+      "line_range": "643-670",
+      "supporting_quote": "STEP-0 default:",
+      "status": "misquoted",
+      "notes": "Six labelled steps, STEP-0 to STEP-5. The report drops STEP-0 (parse fail ⇒ M5)."
+    },
+    {
+      "claim_id": "S3-LOWER",
+      "report_section": "3 judgment layer",
+      "claim": "Part I conditions act only by lowering a dimension through the routing table",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "SPEC-v5.0.md",
+      "line_range": "81-83, 90-91, 100",
+      "supporting_quote": "A row that routes to M5, M6 or M8 sets the dimension to min(perceived value, set value).",
+      "status": "misquoted",
+      "notes": "Line 81 says 'setting a dimension'. LOWER_ONLY covers M5/M6/M8 rows only. The trust row replaces perceived rel and the unknown row sets 0.50; both can raise."
+    },
+    {
+      "claim_id": "S3-PRINCIPLE",
+      "report_section": "3 governing principle; normative status",
+      "claim": "'The model perceives, code decides'; model and platform rules sit outside; SEED_COMPLETE, products/, IML non-normative",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "SPEC-v5.0.md; SPEC-v4.0-FINAL.md; README.md",
+      "line_range": "198; 431; 45, 174, 188",
+      "supporting_quote": "The model's own rules and the platform's are not rules of this model",
+      "status": "verified",
+      "notes": "README 45 says IML is 'not part of the canon'; 'non-normative' is the report's word for IML."
+    },
+    {
+      "claim_id": "P-SPEC-CLAIMS",
+      "report_section": "4 self-claims for: SPEC.md header, footer, §10.4",
+      "claim": "SPEC.md credits @OPUS as co-designer, says Claude Opus co-authored, and records joint creation",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "SPEC.md",
+      "line_range": "5-6, 670-672, 772",
+      "supporting_quote": "iLang Inc. designed, Claude Opus co-authored, GPT red-teamed",
+      "status": "verified",
+      "notes": "All three quotes exact. Line 5 '[AUTHOR:iLang Inc.|role=discoverer]' also exact. No HEAD patch for SPEC.md; bundle header sha for it is unchanged at HEAD."
+    },
+    {
+      "claim_id": "P-AUTHORS3",
+      "report_section": "4 AUTHORS.md line 3 (both tables)",
+      "claim": "AUTHORS.md says authored by iLang Inc. and BRO (Claude), and formal metadata lists iLang Inc. as sole author",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "AUTHORS.md",
+      "line_range": "3",
+      "supporting_quote": "lists iLang Inc. as sole author; this record credits both",
+      "status": "verified",
+      "notes": "Report splits one sentence across two tables. The 'against' row drops 'this record credits both'."
+    },
+    {
+      "claim_id": "P-README",
+      "report_section": "4 README Author, Creator, BibTeX",
+      "claim": "README Author section names iLang Inc. and BRO (Claude); Creator and BibTeX name iLang Inc. only",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "README.md",
+      "line_range": "43, 271, 282",
+      "supporting_quote": "**iLang Inc.** and **BRO (Claude)**",
+      "status": "verified",
+      "notes": "HEAD README patch touches only version-table rows."
+    },
+    {
+      "claim_id": "P-LOOP",
+      "report_section": "4 LOOP note",
+      "claim": "LOOP-ESCAPE was proposed by the source book running on Claude Opus 4.6 and ratified by @SUN",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "SPEC-v5.0.md",
+      "line_range": "118",
+      "supporting_quote": "Proposed 2026-11-12 as LOOP-ESCAPE by the source book (products/source-book) running on Claude Opus 4.6",
+      "status": "verified",
+      "notes": "Report reorders and lower-cases the quote. It credits one routing clause; calling it a co-authorship self-claim is the report's inference."
+    },
+    {
+      "claim_id": "P-SELF-CREATE",
+      "report_section": "4 AUTHORS T[13] and Products",
+      "claim": "AUTHORS.md writes ::CREATE{@SELF}{iLang Protocol}; sole creation contradicts §10.4",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "AUTHORS.md",
+      "line_range": "72, 112",
+      "supporting_quote": "::CREATE{@SELF}{iLang Protocol}",
+      "status": "verified",
+      "notes": "Text exact. 'Sole creation' and the contradiction with SPEC.md 670 are inference."
+    },
+    {
+      "claim_id": "P-FORMAL",
+      "report_section": "4 CITATION.cff, .zenodo.json",
+      "claim": "Sole author and creator in formal metadata is iLang Inc.",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "CITATION.cff; .zenodo.json",
+      "line_range": "19-21; 8-12",
+      "supporting_quote": "iLang Inc.",
+      "status": "verified",
+      "notes": "HEAD patches change version and description only."
+    },
+    {
+      "claim_id": "P-LICENSE",
+      "report_section": "4 LICENSE",
+      "claim": "LICENSE copyright holder is iLang Inc.",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "LICENSE (not supplied)",
+      "line_range": "n/a",
+      "supporting_quote": "",
+      "status": "unsupported",
+      "notes": "LICENSE text is not in stdin. Indirect only: README 125 says LICENSE names iLang Inc."
+    },
+    {
+      "claim_id": "P-514",
+      "report_section": "4 README v5.1.4 row",
+      "claim": "Author fields were rewritten to name iLang Inc. on 2026-12-06; model credits unchanged",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "README.md",
+      "line_range": "125",
+      "supporting_quote": "author and signature fields name iLang Inc.",
+      "status": "verified",
+      "notes": "'Rewritten' is the report's word. SPEC-v5.0.md 14 lists the kept credits: @OPUS, @BRO, @CLAUDE, @GPT."
+    },
+    {
+      "claim_id": "P-GIT",
+      "report_section": "4 git history table",
+      "claim": "167 Co-Authored-By trailers, 4 Claude-authored commits, 4 bro@ilang.ai commits, 248 unsigned, 47 bot commits; Claude Code adds the trailer by default",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "git metadata (not supplied)",
+      "line_range": "n/a",
+      "supporting_quote": "",
+      "status": "unsupported",
+      "notes": "No commit data in stdin. The Claude Code default-trailer statement is an outside fact with no source in the supplied text."
+    },
+    {
+      "claim_id": "P-ANTHROPIC",
+      "report_section": "4 assessment",
+      "claim": "Nothing in the repository comes from Anthropic",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": ".zenodo.json",
+      "line_range": "3",
+      "supporting_quote": "Anthropic's Model Context Protocol (MCP)",
+      "status": "unsupported",
+      "notes": "Universal negative over a partly read repository. Supplied files name Anthropic only as MCP's owner."
+    },
+    {
+      "claim_id": "P-2025",
+      "report_section": "4 not evidenced either way",
+      "claim": "The '2025 initial discovery' is not evidenced; history starts 2026-03-03",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "SPEC.md; AUTHORS.md",
+      "line_range": "752; 74",
+      "supporting_quote": "| v1.0 | 2025 | Initial discovery |",
+      "status": "verified",
+      "notes": "2025 claim text verified. Report missed SPEC-v5.0.md 759 'prior_to_iLang_genesis_2026-03-04'. History start date is git data, unsupported."
+    },
+    {
+      "claim_id": "A1-EARLIER",
+      "report_section": "5 A1",
+      "claim": "EARLIER says §6.7 order and the two v4.0 lines 'no longer do' decide rule conflicts",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "SPEC-v5.0.md",
+      "line_range": "28",
+      "supporting_quote": "no longer do",
+      "status": "verified",
+      "notes": "README 130 states the field 'edits neither SPEC.md nor SPEC-v4.0-FINAL.md', so the gap is a documented choice. HEAD patch changes header lines only."
+    },
+    {
+      "claim_id": "A1-NO-POINTER",
+      "report_section": "5 A1; 1 coverage of v4.0",
+      "claim": "SPEC.md §6.7 and v4.0 lines 421-422 still print the old rules with no pointer",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "SPEC-v4.0-FINAL.md; SPEC.md",
+      "line_range": "411, 420-425; 424-432",
+      "supporting_quote": "- Same authority: latest trusted declaration wins",
+      "status": "verified",
+      "notes": "Full v4.0 text in stdin has no reference to v5.0 or Axiom 1. The report read 3 lines only, so its own 'no pointer' claim was untested."
+    },
+    {
+      "claim_id": "A1-HIGHEST",
+      "report_section": "5 A1",
+      "claim": "ENTITY-COUNT says the role tier mirrors the authority order and calls @SYSTEM 'highest authority'",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "SPEC-v5.0.md",
+      "line_range": "1418, 1429",
+      "supporting_quote": "Rules enforced by code outside the model; highest authority",
+      "status": "misquoted",
+      "notes": "'Mirrors' is in ENTITY-COUNT (1429), verified. 'highest authority' is in the Tier 3 table row for @SYSTEM (1418), not in the clause."
+    },
+    {
+      "claim_id": "A2-TEXT",
+      "report_section": "5 A2",
+      "claim": "All weights start at the same ε; equal weight sets aut to 0.29; STEP-3 routes to M6",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "SPEC-v5.0.md",
+      "line_range": "31, 196, 655, 835",
+      "supporting_quote": "All weights initialize at the same small value ε > 0, never at 0 (Axiom 1).",
+      "status": "verified",
+      "notes": "Report quote is truncated. Direct rule-weight support is line 835 'k = b = 0 ⇒ weight(r) = ε' in non-normative Appendix G."
+    },
+    {
+      "claim_id": "A2-INTENT",
+      "report_section": "5 A2 correction",
+      "claim": "Implied: cold-start deferral is not stated as intended",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "README.md",
+      "line_range": "130",
+      "supporting_quote": "now go to M6",
+      "status": "unsupported",
+      "notes": "README 5.0.20 row and SPEC-v5.0.md 14 state that a developer GENE and a user instruction 'now go to M6'. Line 28 narrows scope: task data makes no rule."
+    },
+    {
+      "claim_id": "A3",
+      "report_section": "5 A3",
+      "claim": "v4.0 Final and v4.2 are both labelled Current stable",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "README.md; SPEC.md; runtime/sources.json",
+      "line_range": "47, 116, 159; 756; 12",
+      "supporting_quote": "| v4.0 Final | 2026-05-11 | **Current stable** |",
+      "status": "verified",
+      "notes": "The v4.2 row qualifies itself with '(expression layer: ...'. HEAD patch shows the v4.2 row unchanged."
+    },
+    {
+      "claim_id": "A4-MARKERS",
+      "report_section": "5 A4",
+      "claim": "One file carries marker v5.0, VERSION 5.2.2, pre-release numbers v1.0.0-v2.4.4, and ::JUDGE{v5.0}",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "SPEC-v5.0.md",
+      "line_range": "2, 4, 14, 680-682",
+      "supporting_quote": "::SCHEMA{JUDGE|version:5.0|status:frozen}",
+      "status": "verified",
+      "notes": "HEAD: VERSION is 5.2.3; marker and schema lines unchanged."
+    },
+    {
+      "claim_id": "A4-REVISIONS",
+      "report_section": "5 A4; 7 release count",
+      "claim": "About thirty 5.x revisions between 2026-09-29 and 2026-12-10; rows 5.0.20, 5.0.21, 5.1.1, 5.1.5, 5.2.0 change outcomes",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "README.md",
+      "line_range": "118-147; 120, 124, 128, 129, 130",
+      "supporting_quote": "Who gets a different outcome",
+      "status": "verified",
+      "notes": "README has 30 rows 5.0.0-5.2.2. .zenodo.json 3 also lists 5.0.2-5.0.4. HEAD adds 5.2.3."
+    },
+    {
+      "claim_id": "A5-FREEZE",
+      "report_section": "5 A5",
+      "claim": "Frozen set is dims, mode ids, cascade, constants, JUDGE schema; a change needs a major version bump",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "SPEC-v5.0.md",
+      "line_range": "701, 704",
+      "supporting_quote": "A:frozen_set_change_after_DATA-FREEZE⇒major_version_bump+full_corpus_invalidation",
+      "status": "verified",
+      "notes": "The routing table is not in the list at line 701."
+    },
+    {
+      "claim_id": "A5-ROWS",
+      "report_section": "5 A5",
+      "claim": "Routing table overwrites dimensions before f_v5 and gained rows in 5.0.13, 5.0.19, 5.0.21, 5.1.1",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "README.md; SPEC-v5.0.md",
+      "line_range": "128, 129, 131, 137; 81-83",
+      "supporting_quote": "MODULE::ROUTING gains two rows",
+      "status": "verified",
+      "notes": "README 131 says the 5.0.19 rows 'name channels the text already used' and 'no outcome of f_v5 changes'. Outcome change is stated for 5.0.21 and 5.1.1."
+    },
+    {
+      "claim_id": "A6-TEXT",
+      "report_section": "5 A6",
+      "claim": "§3 is deterministic, total, first hit wins, SURVIVAL before EPISTEMIC; §4 keeps M5 schema-valid on a STEP-1 hit",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "SPEC-v5.0.md",
+      "line_range": "630, 640-641, 691",
+      "supporting_quote": "⇒M8_also_valid|M5_stays_schema_valid|any_other_mode⇒parser_reject",
+      "status": "verified",
+      "notes": "Line 691 is a dated erratum (2026-09-14); README 156 records it as deliberate."
+    },
+    {
+      "claim_id": "A6-FRAME",
+      "report_section": "5 A6 title",
+      "claim": "Schema accepting a mode f_v5 cannot return is a defect",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "SPEC-v5.0.md",
+      "line_range": "689, 722",
+      "supporting_quote": "T:mode_exact_match_vs_f_v5|weight:0.40",
+      "status": "needs-maintainer-clarification",
+      "notes": "Outside the abstain rule §4 accepts any of M1..M8 (689). Mode agreement is a §7 metric. Maintainer must say if schema validity should imply f_v5 agreement."
+    },
+    {
+      "claim_id": "A7",
+      "report_section": "5 A7",
+      "claim": "A matched boundary resolves to M8 regardless of score, yet a ::BOUNDARY that closes an exit is not admitted",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "SPEC-v5.0.md",
+      "line_range": "64, 1360",
+      "supporting_quote": "T:user_set_hard_stop|a_matched_boundary_resolves_to_M8_regardless_of_vector_score",
+      "status": "verified",
+      "notes": "Line 64: 'Such a rule is not admitted'. README 120 confirms the change against 5.1.8 while Part III is unchanged. 'No code computes that reading' is unverified; validator unread."
+    },
+    {
+      "claim_id": "A8-DROP",
+      "report_section": "5 A8; 7 A8",
+      "claim": "Core drop list includes §1 Declaration Grammar while ROUTING cites Part III §1.7 and SPEC.md §6 defers to Part III §1",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "runtime/sources.json; SPEC-v5.0.md; SPEC.md",
+      "line_range": "23-32; 93; 355-358",
+      "supporting_quote": "matched ::BOUNDARY (Part III §1.7)",
+      "status": "verified",
+      "notes": "Ten v5.0 drop entries plus drop_lines HISTORY (34-36). README 187 and sources.json 8 disclose that the formal grammar is left out."
+    },
+    {
+      "claim_id": "A8-COUNTS",
+      "report_section": "7 A8 string counts",
+      "claim": "In the core bundle decl:BOUNDARY occurs 0 times and 'Part III §1.7' occurs twice",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "runtime/ilang-latest.md",
+      "line_range": "549, 557, 1225-1227",
+      "supporting_quote": "Left out of the core bundle",
+      "status": "verified",
+      "notes": "Read of the supplied bundle: 'Part III §1.7' at 549 and 557 only; no decl:BOUNDARY and no 'never:' form. HEAD patch touches header and version lines only."
+    },
+    {
+      "claim_id": "A8-GUESS",
+      "report_section": "7 A8 impact",
+      "claim": "README tells users to paste this bundle; a model must guess the ::BOUNDARY form",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "runtime/ilang-latest.md; README.md",
+      "line_range": "13-18; 104",
+      "supporting_quote": "name the rule you are unsure about instead of guessing",
+      "status": "unsupported",
+      "notes": "Paste instruction verified (README 30, 104). 'Must guess' is not: the bundle lists the omission (15) and tells the reader to open the full text or not guess."
+    },
+    {
+      "claim_id": "A9-HASHES",
+      "report_section": "7 A9 correction",
+      "claim": "The bundle header already prints per-source hashes",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "runtime/ilang-latest.md",
+      "line_range": "9-11",
+      "supporting_quote": "sha256:313be9a2f11619ef8137aeaae904b0b8de71ee16e72a21b372e6de6ce38299b5",
+      "status": "outdated",
+      "notes": "True at pin. HEAD prints 5c59d784... for SPEC-v5.0.md. The SPEC.md and v4.0 hashes are unchanged at HEAD."
+    },
+    {
+      "claim_id": "A10-COUNT",
+      "report_section": "5 A10",
+      "claim": "§2.1 prose says 25; ENTITY-COUNT says 22; IDENTITY-CONVENTION says the count remains 22",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "SPEC-v5.0.md",
+      "line_range": "1388, 1428, 1470",
+      "supporting_quote": "so the registry now holds 25",
+      "status": "verified",
+      "notes": "README 254 already reconciles: '22 entities; 25 with the v4.1 media tier'. CITATION.cff 6 says 25."
+    },
+    {
+      "claim_id": "A10-DRIFT",
+      "report_section": "5 A10 impact",
+      "claim": "The document trips its own count-drift rule",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "SPEC-v5.0.md",
+      "line_range": "1472",
+      "supporting_quote": "A:counting_conventions_as_registered_entities⇒count_drift",
+      "status": "unsupported",
+      "notes": "The anti-pattern targets counting conventions such as @MSG and @ALL. It does not address the media tier."
+    },
+    {
+      "claim_id": "G-COMPAT",
+      "report_section": "6 intro",
+      "claim": "Part III §3 claims every earlier example parses unchanged",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "SPEC-v5.0.md",
+      "line_range": "1487",
+      "supporting_quote": "T:every_example_in_v3.0_§10_parses_unchanged_under_this_grammar",
+      "status": "verified",
+      "notes": "Scope is v3.0 §10 examples; 1488 covers v4.0 and PATCH-1 declarations."
+    },
+    {
+      "claim_id": "G1-TEXT",
+      "report_section": "6 G1",
+      "claim": "One line matches exactly one form by first token, yet '[' maps to B5_or_B8; TAG, SET, LOG, PLAN, LOOP are verbs; ROUTING uses [LOOP] as a tag",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "SPEC-v5.0.md; SPEC.md",
+      "line_range": "105, 1181-1182, 1201, 1208-1209; 201, 211, 222, 229, 230",
+      "supporting_quote": "T:one_body_line_matches_exactly_one_form",
+      "status": "verified",
+      "notes": "Line 1209 gives no tie-break for '['. Line 1324 exempts only header preamble tags from E304."
+    },
+    {
+      "claim_id": "G1-EXAMPLE",
+      "report_section": "6 G1 impact; TV-3 [LOG:deploy]",
+      "claim": "[LOG:deploy] or [SET:mode] in a module also matches B8",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "SPEC.md; SPEC-v5.0.md",
+      "line_range": "249; 1369",
+      "supporting_quote": "This is the sole exception to the standard `[VERB:@ENTITY]` pattern.",
+      "status": "needs-maintainer-clarification",
+      "notes": "After ':' an operation takes an entity, except BATC. Line 1369 limits MODULE bodies to B5 and B6. A bare [LOOP] is the cleaner ambiguity."
+    },
+    {
+      "claim_id": "G2",
+      "report_section": "6 G2; TV-3 FMT rows",
+      "claim": "Comma separates modifiers and is a value character in col; quoting rule added 2026-11-27; no error code for the unquoted case",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "SPEC.md; SPEC-v5.0.md",
+      "line_range": "93, 267, 294, 549-565; 1573",
+      "supporting_quote": "A value that contains a comma is quoted, because a comma separates modifiers (§4)",
+      "status": "verified",
+      "notes": "Line 1573: 'had two readings', dated 2026-11-27. TV-3 quoted form gives col and lim. 'Documents change meaning' is inference."
+    },
+    {
+      "claim_id": "G3",
+      "report_section": "6 G3",
+      "claim": "Declarations mix comma, pipe and positional fields; Appendix B closing line mixes comma and pipe",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "SPEC-v5.0.md; SPEC.md",
+      "line_range": "1117, 1581; 365-366",
+      "supporting_quote": "::STATE{@PATCH_2, end:true, next:validator_grammar_extension|dict_alignment:done_2026-08-11}",
+      "status": "verified",
+      "notes": "All three quotes exact. HEAD patch does not touch these lines."
+    },
+    {
+      "claim_id": "G4",
+      "report_section": "6 G4; TV-3 GENE_MUTABLE",
+      "claim": "Inline ends at closing brace on the same line; wrapped header ends at first line ending with }; values contain braces",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "SPEC-v5.0.md; SPEC.md",
+      "line_range": "1118, 1133-1134, 1139-1140; 402, 650-653, 677",
+      "supporting_quote": "T:terminates_at_closing_brace_on_same_line",
+      "status": "verified",
+      "notes": "Report omits 1133 'braces_embedded_in_content_lines_are_content_not_structure' (brace_span only). TV-3 four-field parse is inference, as labelled."
+    },
+    {
+      "claim_id": "G5",
+      "report_section": "6 G5",
+      "claim": "T:/A: always select B1 with only a when suffix; §1.4 scopes T: to GENE-family; clauses write T:x|weight; B2 free text overlaps B3",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "SPEC-v5.0.md",
+      "line_range": "721, 1156, 1164, 1170, 1209, 1227-1232",
+      "supporting_quote": "T:schema_validity_rate|weight:0.20",
+      "status": "verified",
+      "notes": "'Only under GENE-family' is inference from the table. Lines 1364-1365 give ::CLAUSE a B1 body ('T:_lines_bind'), which the report missed."
+    },
+    {
+      "claim_id": "G6-TEXT",
+      "report_section": "6 G6",
+      "claim": "@SELF is the agent speaking; rebinding gives E202; AUTHORS.md uses @SELF for the founder and is in the canon gate",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "SPEC-v5.0.md; AUTHORS.md",
+      "line_range": "1422, 1445, 1484; 17, 72, 112",
+      "supporting_quote": "A:rebinding_a_registered_name_to_foreign_semantics⇒E202_Entity_Rebinding",
+      "status": "verified",
+      "notes": "That @SELF denotes the founder is inference from the profile subject (AUTHORS.md 17-18)."
+    },
+    {
+      "claim_id": "G6-GATE",
+      "report_section": "6 G6 impact",
+      "claim": "The gate passes a document the registry says is an error",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "SPEC-v5.0.md",
+      "line_range": "1442",
+      "supporting_quote": "T:MUST_NOT_shadow_a_Tier_1/2/3_name_with_different_semantics",
+      "status": "needs-maintainer-clarification",
+      "notes": "Validator was not run and its E202 check is unknown. Whether @SELF in a first-person profile is 'foreign semantics' is the maintainer's call."
+    },
+    {
+      "claim_id": "R-BUILD",
+      "report_section": "7 how the runtime is built",
+      "claim": "CI builds three bundles; core orders v4.0, v5.0, v3.0 and drops ten v5.0 sections; full keeps everything",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "README.md; runtime/manifest.json; runtime/sources.json",
+      "line_range": "122, 187; 18-20; 23-32, 49-66",
+      "supporting_quote": "generated by CI from the specification files",
+      "status": "verified",
+      "notes": "'Concatenates' is inference. Full bundle has no drop list. No HEAD patch supplied for sources.json."
+    },
+    {
+      "claim_id": "R-LOADER",
+      "report_section": "7 single trust root",
+      "claim": "The source review states the runtime is fetched remotely and added to every request by the loader and the MCP endpoint",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "README.md",
+      "line_range": "31-32",
+      "supporting_quote": "fetches the official runtime, checks it and adds it to every request",
+      "status": "misquoted",
+      "notes": "This is README text about the loader, not a 'source review'. For MCP, line 32 says only 'your AI loads iLang itself'."
+    },
+    {
+      "claim_id": "R-TRUST",
+      "report_section": "7 single trust root",
+      "claim": "The vouching hash is published by the CI that builds the bundle; what pins a bundle beyond that is open",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "README.md; runtime/manifest.json",
+      "line_range": "187; 43",
+      "supporting_quote": "immutable `versions/` for pinning",
+      "status": "verified",
+      "notes": "CI and manifest hash verified as README statements. Report omits the versions/ pinning path and the manifest 'pinned' URL. HEAD pinned URL ends 9c50c8f0f9c2."
+    },
+    {
+      "claim_id": "TV1",
+      "report_section": "8 TV-1",
+      "claim": "Vector with sov=0.14, cer=0.20 gives M8; M8 and M5 schema-valid; M1 parser reject",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "SPEC-v5.0.md",
+      "line_range": "640-641, 647, 652, 691",
+      "supporting_quote": "sov < 0.15 ⇒ M8",
+      "status": "verified",
+      "notes": "All four rows follow from the text. Hand-derived; no validator was run."
+    },
+    {
+      "claim_id": "TV2",
+      "report_section": "8 TV-2",
+      "claim": "Weights sum to 1.00; S=0.8500 gives M2; aut 0.54 caps to M3; variants give M2, M1 (S=0.8510), M6",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "SPEC-v5.0.md",
+      "line_range": "168, 655, 658-664, 670, 745-748",
+      "supporting_quote": "aut < 0.55 ∧ result ∈ {M1,M2} ⇒ M3",
+      "status": "verified",
+      "notes": "Recomputed by hand: weights sum 1.00; 0.85+0.10·0.01=0.851. Case B03 (745-748) gives the same S=0.85 ⇒ M2. Line 660 states the 4-decimal rounding."
+    },
+    {
+      "claim_id": "TV3-MODULE-B8",
+      "report_section": "8 TV-3 [LOG:@LOCAL...]=>[Ω]",
+      "claim": "Inside ::MODULE::NOTES the line is a B8 operation; basis is direct from SPEC.md §2.2 and §4",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "SPEC-v5.0.md; SPEC.md",
+      "line_range": "1202, 1369; 273, 279",
+      "supporting_quote": "T:shape=brace_span|body=B5_tag_lines+B6_prose|declared_prose_body_type_per_§1.2_B6",
+      "status": "needs-maintainer-clarification",
+      "notes": "Modifiers path and lim are registered. But 1369 lists only B5 and B6 for MODULE bodies, while 1202 says operations in bodies are legal."
+    },
+    {
+      "claim_id": "L-MATURITY",
+      "report_section": "9 open architectural questions",
+      "claim": "Header reports exact-mode agreement 0.0828 (n=157) and 0.1029 (n=243) against operator corrections",
+      "source_repository": "ilang-ai/ilang-spec",
+      "commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
+      "path": "SPEC-v5.0.md",
+      "line_range": "8",
+      "supporting_quote": "truth=operator_confirmed_17_of_157_rest_model_consensus",
+      "status": "misquoted",
+      "notes": "Numbers exact. Truth is mostly model consensus: operator confirmed 17 of 157; round 2 'operator_9_delegated_12_rest_model_consensus'. Unchanged at HEAD."
+    }
+  ],
+  "corrections": [
+    {
+      "location": "Sections 1, 2, 10: repository and links",
+      "problem": "Report links to ofarukcaki/ilang-spec; supplied sources and all in-file names say ilang-ai/ilang-spec. Origin, fork relation and link resolution are not evidenced.",
+      "required_fix": "State which repository hosts commit 202b2f7 and attach the evidence (remote URL output). Until then label the repository identity 'unverified'."
+    },
+    {
+      "location": "Section 2: commit rows; section 4 git table; section 9",
+      "problem": "Commit date, messages, ac97ab7, 'two behind', diff scope and all commit counts have no supplied evidence.",
+      "required_fix": "Attach the git log, diff --stat and signature output under evidence/, or label each row 'git metadata, not reproduced here'."
+    },
+    {
+      "location": "Section 2: second inference",
+      "problem": "'Cannot map a bundle to release 5.2.2 without the git history' is false; the bundle body has [VERSION:5.2.2] (ilang-latest.md 460).",
+      "required_fix": "Write: 'The manifest carries no specification version. The bundle body carries [VERSION:5.2.2]; the manifest alone cannot tie a bundle to a release.'"
+    },
+    {
+      "location": "Sections 2, 5 A4, 7 A9: version, date, pin",
+      "problem": "Outdated at HEAD f77b9fa: VERSION 5.2.3, DATE 2026-12-10, pin ef57956..., runtime 2026.12.10-9c50c8f0f9c2.",
+      "required_fix": "Add a HEAD note with these values. Remove the A4 fix 'Set the header date to 2026-12-10'; say the mismatch existed at the pin only."
+    },
+    {
+      "location": "Section 7 A9 title and impact",
+      "problem": "'Pin differs from head' is structural: a manifest committed in the repo cannot pin its own commit. HEAD shows the same pattern (pin ef57956, head f77b9fa).",
+      "required_fix": "Reduce A9 to: manifest has no spec_version, and source_repo names ilang-ai. Present pin-behind-head as expected build order."
+    },
+    {
+      "location": "Section 3: judgment layer bullet",
+      "problem": "'Five-step cascade' and 'only by lowering a dimension' misstate the text.",
+      "required_fix": "Write 'six labelled steps, STEP-0 to STEP-5' and 'only by setting a dimension; rows that route to M5, M6 or M8 only lower; the rel trust row and the unknown-dimension row can raise'."
+    },
+    {
+      "location": "Section 4: self-claims tables",
+      "problem": "Material lines are missing: SPEC-v4.0-FINAL.md 7 '[CO-AUTHOR:@BRO|role=co-designer]'; SPEC-v5.0.md 1702 '[CREATOR] iLang Inc.' and 1709 model-assisted review credit; README 24 'Carbon and silicon together wrote'.",
+      "required_fix": "Add these rows with line numbers. Quote AUTHORS.md line 3 as one full sentence including 'this record credits both'."
+    },
+    {
+      "location": "Section 4: 'Not evidenced either way'",
+      "problem": "Report missed SPEC-v5.0.md 759 'prior_to_iLang_genesis_2026-03-04', which conflicts with the 2025 dates in SPEC.md 752 and AUTHORS.md 74.",
+      "required_fix": "Cite line 759 and state the internal date conflict as an observation."
+    },
+    {
+      "location": "Section 4: assessment; LICENSE rows",
+      "problem": "'Nothing in the repository comes from Anthropic' is a universal claim over a partly read repo. LICENSE text was not supplied for audit.",
+      "required_fix": "Write 'Nothing in the files read comes from Anthropic.' Quote the LICENSE copyright line with its line number."
+    },
+    {
+      "location": "Section 5 A1",
+      "problem": "'highest authority' is attributed to ENTITY-COUNT; it is in the Tier 3 table (1418). Report omits that README 130 documents the no-edit choice.",
+      "required_fix": "Fix the location. Add: 'README 5.0.20 row says the field edits neither file and that a reader of them alone should know.'"
+    },
+    {
+      "location": "Section 5 A2",
+      "problem": "Intent is already stated (README 130, SPEC-v5.0.md 14). Direct support for equal rule weights is Appendix G line 835, not cited.",
+      "required_fix": "Cite line 835. Reframe: 'Cold-start deferral is stated in README and HISTORY but not in the normative body.' Change the fix to 'state it in Axiom 1 USE'."
+    },
+    {
+      "location": "Section 5 A6",
+      "problem": "Framing implies schema validity should equal f_v5 agreement. §4 never requires that; §7 measures it separately. M5 validity is a dated erratum.",
+      "required_fix": "Reframe as a question to maintainers: 'Should schema validation reject M5 on a STEP-1 hit?' Cite lines 689 and 722."
+    },
+    {
+      "location": "Sections 5 and 7 A8",
+      "problem": "'A model must guess' overstates. The bundle discloses the omission and says not to guess (ilang-latest.md 13-18, 1227).",
+      "required_fix": "Write: 'The core bundle omits the ::BOUNDARY form it cites, discloses the omission, and points to the full text.'"
+    },
+    {
+      "location": "Section 5 A10 impact",
+      "problem": "The count_drift anti-pattern (1472) concerns conventions, not the media tier.",
+      "required_fix": "Replace with: '§2.1 states 22 and 25 without the qualifier README 254 uses.'"
+    },
+    {
+      "location": "Section 6 G1 and section 8 TV-3",
+      "problem": "[LOG:deploy] is not a well-formed operation (SPEC.md 249), and MODULE bodies are B5+B6 only (1369). The TV-3 B8 row conflicts with 1369.",
+      "required_fix": "Use a bare [LOOP] or [TAG] line as the G1 example. Mark both TV-3 [LOG...] rows 'needs maintainer clarification' and cite lines 1202 and 1369."
+    },
+    {
+      "location": "Section 6 G5 correction",
+      "problem": "'Scope T: and A: to the parents §1.4 lists' conflicts with ::CLAUSE's B1 body (1364-1365) and T: lines in ::DIM, ::MODE, ::GRAMMAR.",
+      "required_fix": "Change to: 'Let B1 carry a B3 tail, and list in §1.4 every parent that uses T: and A:.'"
+    },
+    {
+      "location": "Section 6 intro, G4 and G6",
+      "problem": "'Six places admit two parses' counts G6, which is a registry issue. G4 omits lines 1133 and 1139-1140. The G6 gate claim is untested.",
+      "required_fix": "Say 'five parse ambiguities and one registry conflict'. Add the two G4 lines. Label 'The gate passes...' as inference."
+    },
+    {
+      "location": "Section 7: single trust root",
+      "problem": "'The source review states' has no source; the MCP 'every request' claim is not in README. The versions/ pinning path is omitted.",
+      "required_fix": "Cite README 31 for the loader only. Add: 'README 187 and manifest line 43 offer immutable versions/ for pinning.'"
+    },
+    {
+      "location": "Section 9: agreement figures",
+      "problem": "'Against operator corrections' hides that truth labels are mostly model consensus.",
+      "required_fix": "Write: 'against labels that are operator-confirmed on 17 of 157 events and model consensus on the rest (round 2: operator 9, delegated 12)'."
+    }
+  ],
+  "upstream_head_notes": [
+    "HEAD f77b9fa8a1e8946308c243410a7bdf0246e7b436 releases 5.2.3: SPEC-v5.0.md header is [VERSION:5.2.3][DATE:2026-12-10]; CITATION.cff and .zenodo.json say 5.2.3.",
+    "The SPEC-v5.0.md HEAD patch has two header hunks only. All body text behind A1, A2, A5-A8, A10 and G1-G6 is untouched in the supplied patch.",
+    "HEAD manifest pins ef579560efbc9f70af2ad0981bcecbd3f1d6bf26, not f77b9fa. The pin still trails the commit that carries it.",
+    "HEAD manifest: version 2026.12.10-9c50c8f0f9c2; all three bundle sha256 values changed; still no spec_version; source_repo unchanged.",
+    "Media bundle sha256 changed at HEAD with bytes unchanged (64108). No media source patch was supplied, so the cause is not shown.",
+    "HEAD bundle header keeps '(v5.0, released as 5.0.0)'. Its SPEC.md and SPEC-v4.0-FINAL.md hashes are unchanged; only the SPEC-v5.0.md hash changed.",
+    "README at HEAD adds a v5.2.3 row as Latest and marks 5.2.2 'Superseded by 5.2.3'. The v4.2 'Current stable' row is unchanged.",
+    "No HEAD patch was supplied for AUTHORS.md, SPEC.md, SPEC-v4.0-FINAL.md, runtime/sources.json or LICENSE. Their HEAD state is not asserted here beyond the two unchanged bundle hashes.",
+    "Not in the report: SPEC-v5.0.md 1356 says 'three registered declarations' and then lists four ::GRAMMAR{decl:...} blocks (BOUNDARY, CLAUSE, MODULE, EXCLUDE).",
+    "Not in the report: README 118-147 has no rows for 5.0.2-5.0.4, which .zenodo.json line 3 describes as releases."
+  ]
+}

@@ -1,9 +1,11 @@
 {
   "upstream_repository": "ilang-ai/ilang-spec",
-  "upstream_reviewed_commit": "681a9d137f28220f542f4792b432edc39109cedc",
+  "upstream_reviewed_commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
   "fork_repository": "ofarukcaki/ilang-spec",
   "fork_reviewed_commit": "202b2f76936e7147eccbcb7d3409d90cee9c3d80",
-  "manifest_source_commit": "66055fc3a0abf1b62298c40aaf6de37988aff485",
+  "manifest_source_commit": "c11cd2f8ad9cf143b2d7c016c36b895051f3c4c7",
   "upstream_head_at_review": "f77b9fa8a1e8946308c243410a7bdf0246e7b436",
-  "validators_executed": false
+  "validators_executed": false,
+  "initial_static_review_commit": "681a9d137f28220f542f4792b432edc39109cedc",
+  "fork_parent_verified": "ilang-ai/ilang-spec"
 }
