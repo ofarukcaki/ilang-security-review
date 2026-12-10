@@ -1,3 +1,5 @@
+> **Status: public working draft. Independent citation verification and dynamic validation are in progress. Hand-derived expected results are not executed test results.**
+
 # iLang Specification, Security, and Provenance Review
 
 This repository holds a read-only review of the iLang specification. It covers three topics: specification consistency, the runtime bundle supply chain, and the claim that Claude co-authored iLang.
