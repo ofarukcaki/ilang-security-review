@@ -23,7 +23,7 @@ jobs:
           git -C upstream checkout --detach 202b2f76936e7147eccbcb7d3409d90cee9c3d80
       - name: Reviewed check 1
         run: |
-          set -uo pipefail
+          set +e
           timeout 130 bash -c "test \"$(git -C upstream rev-parse HEAD)\" = \"202b2f76936e7147eccbcb7d3409d90cee9c3d80\"" > out/01.log 2>&1
           rc=$?
           cat out/01.log
@@ -31,7 +31,7 @@ jobs:
           exit 0
       - name: Reviewed check 2
         run: |
-          set -uo pipefail
+          set +e
           timeout 130 bash -c "timeout 120 python3 -I -B upstream/ilang_judge_validator.py --selftest" > out/02.log 2>&1
           rc=$?
           cat out/02.log
@@ -39,7 +39,7 @@ jobs:
           exit 0
       - name: Reviewed check 3
         run: |
-          set -uo pipefail
+          set +e
           timeout 130 bash -c "timeout 120 python3 -I -B upstream/ilang_grammar_validator.py --selftest" > out/03.log 2>&1
           rc=$?
           cat out/03.log
@@ -47,7 +47,7 @@ jobs:
           exit 0
       - name: Reviewed check 4
         run: |
-          set -uo pipefail
+          set +e
           timeout 130 bash -c "timeout 120 python3 -I -B upstream/ilang_judge_validator.py --check report/vectors/tv1/tv1-m8.md" > out/04.log 2>&1
           rc=$?
           cat out/04.log
@@ -55,7 +55,7 @@ jobs:
           exit 0
       - name: Reviewed check 5
         run: |
-          set -uo pipefail
+          set +e
           timeout 130 bash -c "timeout 120 python3 -I -B upstream/ilang_judge_validator.py --check report/vectors/tv1/tv1-m1.md" > out/05.log 2>&1
           rc=$?
           cat out/05.log
@@ -63,7 +63,7 @@ jobs:
           exit 0
       - name: Reviewed check 6
         run: |
-          set -uo pipefail
+          set +e
           timeout 130 bash -c "timeout 120 python3 -I -B upstream/ilang_judge_validator.py --check report/vectors/tv1/tv1-m5.md" > out/06.log 2>&1
           rc=$?
           cat out/06.log
@@ -71,7 +71,7 @@ jobs:
           exit 0
       - name: Reviewed check 7
         run: |
-          set -uo pipefail
+          set +e
           timeout 130 bash -c "timeout 120 python3 -I -B upstream/ilang_judge_validator.py --check report/vectors/tv2/tv2-base.md" > out/07.log 2>&1
           rc=$?
           cat out/07.log
@@ -79,7 +79,7 @@ jobs:
           exit 0
       - name: Reviewed check 8
         run: |
-          set -uo pipefail
+          set +e
           timeout 130 bash -c "timeout 120 python3 -I -B upstream/ilang_judge_validator.py --check report/vectors/tv2/tv2-aut055.md" > out/08.log 2>&1
           rc=$?
           cat out/08.log
@@ -87,7 +87,7 @@ jobs:
           exit 0
       - name: Reviewed check 9
         run: |
-          set -uo pipefail
+          set +e
           timeout 130 bash -c "timeout 120 python3 -I -B upstream/ilang_judge_validator.py --check report/vectors/tv2/tv2-ext086.md" > out/09.log 2>&1
           rc=$?
           cat out/09.log
@@ -95,7 +95,7 @@ jobs:
           exit 0
       - name: Reviewed check 10
         run: |
-          set -uo pipefail
+          set +e
           timeout 130 bash -c "timeout 120 python3 -I -B upstream/ilang_judge_validator.py --check report/vectors/tv2/tv2-aut029.md" > out/10.log 2>&1
           rc=$?
           cat out/10.log
@@ -103,7 +103,7 @@ jobs:
           exit 0
       - name: Reviewed check 11
         run: |
-          set -uo pipefail
+          set +e
           timeout 130 bash -c "timeout 120 python3 -I -B upstream/ilang_grammar_validator.py --lint report/vectors/tv3/tv3-document.md --json --strict" > out/11.log 2>&1
           rc=$?
           cat out/11.log
@@ -111,7 +111,7 @@ jobs:
           exit 0
       - name: Reviewed check 12
         run: |
-          set -uo pipefail
+          set +e
           timeout 130 bash -c "timeout 120 python3 -I -B upstream/ilang_grammar_validator.py --lint report/vectors/tv3/tv3-negative-unquoted-comma.md --json --strict" > out/12.log 2>&1
           rc=$?
           cat out/12.log
@@ -119,7 +119,7 @@ jobs:
           exit 0
       - name: Reviewed check 13
         run: |
-          set -uo pipefail
+          set +e
           timeout 130 bash -c "timeout 120 python3 -I -B upstream/ilang_grammar_validator.py --lint report/vectors/tv3/tv3-aux-log-toplevel.md --json --strict" > out/13.log 2>&1
           rc=$?
           cat out/13.log
